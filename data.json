@@ -1,9 +1,44 @@
 {
- "edition": "Nov 27 morning",
+ "edition": "Nov 29 afternoon",
  "scroll_speed": 1.1,
  "alert": null,
  "phone_url": "https://wire.revision.news/m/",
  "source_log": [
+  {
+   "name": "KSAT local",
+   "domain": "ksat.com",
+   "kind": "News",
+   "status": "Failed",
+   "note": "Nov 29 afternoon update: local index fetch permission not answered in this unattended run; searches returned only topic pages with no dated articles"
+  },
+  {
+   "name": "FOX 29 local",
+   "domain": "foxsanantonio.com",
+   "kind": "News",
+   "status": "Failed",
+   "note": "Nov 29: local index fetch permission not answered"
+  },
+  {
+   "name": "News 4 San Antonio local",
+   "domain": "news4sanantonio.com",
+   "kind": "News",
+   "status": "Failed",
+   "note": "Nov 29: local index fetch permission not answered"
+  },
+  {
+   "name": "National Weather Service",
+   "domain": "weather.gov",
+   "kind": "Official",
+   "status": "Failed",
+   "note": "Nov 29: point forecast fetch permission not answered; Nov 27 forecast kept"
+  },
+  {
+   "name": "Web search",
+   "domain": "",
+   "kind": "Search",
+   "status": "Checked",
+   "note": "5 searches (breaking, local news, weather, UTSA Tulsa result, Bexar County): no dated, openable new story found"
+  },
   {
    "name": "KSAT local",
    "domain": "ksat.com",
@@ -212,51 +247,8 @@
    ]
   }
  ],
- "generated_at": "2026-11-27T07:00:00-06:00",
- "breaking": [
-  {
-   "headline": "Thanksgiving return rush peaks Sunday, with about 20,000 flying out of San Antonio's airport",
-   "summary": "AAA Texas expects the heaviest traffic for drivers heading home Sunday afternoon and evening, with Monday also busy. AAA and INRIX suggest leaving before 11 a.m. Sunday, since roads are expected to be most crowded from noon to 8 p.m., or before 1 p.m. Monday. San Antonio International Airport expects Sunday to be its busiest day of the holiday, with about 20,000 passengers, and more than 130,000 from Nov 22 through Nov 29.",
-   "more": "AAA Texas projects about 5.7 million Texans traveling at least 50 miles between Nov 24 and Nov 30, about 5.3 million of them by car. The airport asks travelers to check with their airline before heading to the terminal.",
-   "when": "Sun Nov 29 to Mon Nov 30",
-   "pillar": "C",
-   "kind": "Warning",
-   "status": "Reported",
-   "first_seen": "2026-11-27T07:00:00-06:00",
-   "refs": [
-    {
-     "n": "News 4 San Antonio",
-     "t": "Thanksgiving return rush expected Sunday on Texas roads and at San Antonio airport",
-     "d": "Nov 26, 2026",
-     "k": "News",
-     "u": "news4sanantonio.com",
-     "url": "https://news4sanantonio.com/news/local/thanksgiving-return-rush-expected-sunday-on-texas-roads-and-at-san-antonio-airport",
-     "f": "Has the AAA and INRIX best times to leave and the airport's Sunday passenger estimate."
-    }
-   ]
-  },
-  {
-   "headline": "Black Friday shoppers split between early store lines and online deals",
-   "summary": "San Antonio shoppers are tackling Black Friday two ways, with some still lining up before dawn and others doing most of their buying online. One longtime early riser told KSAT the crowds have shrunk to about 20 people in line at stores. Many retailers started online deals days ahead and plan to keep promotions going through Cyber Monday.",
-   "more": "Capital One Shopping estimates U.S. shoppers spend more than $22 billion on Black Friday in stores and online combined.",
-   "when": "Fri Nov 27",
-   "pillar": "C",
-   "kind": "Update",
-   "status": "Reported",
-   "first_seen": "2026-11-27T07:00:00-06:00",
-   "refs": [
-    {
-     "n": "KSAT",
-     "t": "From store lines to online sales, San Antonio shoppers find their own way to tackle Black Friday",
-     "d": "Nov 26, 2026",
-     "k": "News",
-     "u": "ksat.com",
-     "url": "https://www.ksat.com/news/local/2026/11/27/from-store-lines-to-online-sales-san-antonio-shoppers-find-their-own-way-to-tackle-black-friday/",
-     "f": "Talks with local shoppers about how they plan their Black Friday."
-    }
-   ]
-  }
- ],
+ "generated_at": "2026-11-29T16:30:00-06:00",
+ "breaking": [],
  "top": [
   {
    "headline": "Failed school tax votes mean 200,000 corrected tax bills",
@@ -327,41 +319,6 @@
     }
    ],
    "headline": "Mayor says ICE arrest at a city waste site had no city involvement"
-  },
-  {
-   "headline": "UTSA hosts Tulsa Friday, one win from hosting the American championship game",
-   "summary": "UTSA, 9 and 2 and alone in first place in the American at 6 and 1, closes the regular season against Tulsa at 11 a.m. Friday, Nov 27, at the Alamodome on ESPN. A win secures the right to host the American's football championship on Saturday, Dec 5. UTSA beat UAB 19 to 17 last Saturday to stay the league's only one loss team, and Friday is also Senior Day, with doors opening at 9:30 a.m.",
-   "when": "Fri Nov 27, 11 AM",
-   "pillar": "SC",
-   "kind": "Announcement",
-   "status": "Verified",
-   "first_seen": "2026-11-25T13:05:00-06:00",
-   "refs": [
-    {
-     "n": "UTSA Athletics",
-     "t": "UTSA/Tulsa football game fan information",
-     "d": "Nov 25, 2026",
-     "u": "goutsa.com",
-     "k": "Official",
-     "url": "https://goutsa.com/news/2026/11/25/utsatulsa-football-game-fan-information"
-    },
-    {
-     "n": "San Antonio Express-News",
-     "t": "UTSA vs. Tulsa: 5 players to watch as Roadrunners look to secure home field for American championship",
-     "d": "Nov 24, 2026",
-     "u": "sports.yahoo.com",
-     "k": "News",
-     "url": "https://sports.yahoo.com/college-football/articles/utsa-vs-tulsa-5-players-230619970.html"
-    },
-    {
-     "n": "San Antonio Express-News",
-     "t": "UTSA continues to 'find a way,' beating UAB to sit atop American standings",
-     "d": "Nov 22, 2026",
-     "u": "sports.yahoo.com",
-     "k": "News",
-     "url": "https://sports.yahoo.com/articles/utsa-continues-way-beating-uab-075033630.html"
-    }
-   ]
   },
   {
    "headline": "SAWS is back to Stage 2 watering rules",
@@ -943,6 +900,27 @@
  ],
  "community": [
   {
+   "headline": "Thanksgiving return rush peaks Sunday, with about 20,000 flying out of San Antonio's airport",
+   "summary": "AAA Texas expects the heaviest traffic for drivers heading home Sunday afternoon and evening, with Monday also busy. AAA and INRIX suggest leaving before 11 a.m. Sunday, since roads are expected to be most crowded from noon to 8 p.m., or before 1 p.m. Monday. San Antonio International Airport expects Sunday to be its busiest day of the holiday, with about 20,000 passengers, and more than 130,000 from Nov 22 through Nov 29.",
+   "more": "AAA Texas projects about 5.7 million Texans traveling at least 50 miles between Nov 24 and Nov 30, about 5.3 million of them by car. The airport asks travelers to check with their airline before heading to the terminal.",
+   "when": "Sun Nov 29 to Mon Nov 30",
+   "pillar": "C",
+   "kind": "Warning",
+   "status": "Reported",
+   "first_seen": "2026-11-27T07:00:00-06:00",
+   "refs": [
+    {
+     "n": "News 4 San Antonio",
+     "t": "Thanksgiving return rush expected Sunday on Texas roads and at San Antonio airport",
+     "d": "Nov 26, 2026",
+     "k": "News",
+     "u": "news4sanantonio.com",
+     "url": "https://news4sanantonio.com/news/local/thanksgiving-return-rush-expected-sunday-on-texas-roads-and-at-san-antonio-airport",
+     "f": "Has the AAA and INRIX best times to leave and the airport's Sunday passenger estimate."
+    }
+   ]
+  },
+  {
    "headline": "San Antonio families host Air Force trainees for Thanksgiving in the 51st year of Operation Home Cooking",
    "summary": "San Antonio families opened their homes on Thanksgiving to trainees on a break from basic military training at Joint Base San Antonio, a tradition now in its 51st year. KSAT followed the Finley family, who hosted two airmen at their table. Host Logan Finley, a former airman, said he remembers how isolating basic training felt over the holidays.",
    "more": "Joint Base San Antonio was looking for 400 volunteer hosts this year. The trainees were on a break from six weeks of basic training.",
@@ -1405,128 +1383,7 @@
    "headline": "Lawmaker urges districts to hold off on closing schools"
   }
  ],
- "safety": [
-  {
-   "headline": "Man charged with murder after surrendering in South Side apartment shooting",
-   "summary": "Michael Anthony Jones, 41, turned himself in at SAPD's Central Substation and is charged with murder in Wednesday's shooting of a 36 year old woman at her apartment in the 6200 block of South New Braunfels Avenue. An arrest affidavit says she was shot at her front door while four of her children were home, and two of the children identified Jones as their father. Her boyfriend told police Jones also pointed the gun at him and pulled the trigger, but it did not fire. Jones also faces a charge of aggravated sexual assault of a child.",
-   "when": "Nov 25 to 26",
-   "pillar": "C",
-   "kind": "Update",
-   "status": "Verified",
-   "first_seen": "2026-11-25T13:05:00-06:00",
-   "refs": [
-    {
-     "n": "KSAT",
-     "t": "Affidavit: Man arrested after fatally shooting woman in front of children at South Side apartment",
-     "d": "Nov 26, 2026",
-     "k": "News",
-     "u": "ksat.com",
-     "url": "https://www.ksat.com/news/local/2026/11/26/affidavit-man-arrested-after-fatally-shooting-woman-in-front-of-children-at-south-side-apartment/",
-     "f": "Has the arrest affidavit details, the murder charge and the $5.5 million bond."
-    },
-    {
-     "n": "FOX 29 San Antonio",
-     "t": "Mother of four gunned down after reporting alleged child sexual abuse, report says",
-     "d": "Nov 26, 2026",
-     "k": "News",
-     "u": "foxsanantonio.com",
-     "url": "https://foxsanantonio.com/news/local/mother-of-four-gunned-down-after-reporting-alleged-child-sexual-abuse-report-says-san-antonio-texas-police-investigation-evidence-arrest",
-     "f": "Links the shooting to the abuse report the woman had made and places it at an apartment complex near I-37."
-    },
-    {
-     "n": "KSAT",
-     "t": "Woman killed in South Side shooting; SAPD searching for shooter, police say",
-     "d": "Nov 25, 2026",
-     "u": "ksat.com",
-     "k": "News",
-     "url": "https://www.ksat.com/news/local/2026/11/25/woman-killed-in-south-side-shooting-sapd-searching-for-shooter-police-say/"
-    },
-    {
-     "n": "FOX 29 San Antonio",
-     "t": "Woman shot and killed in suspected love triangle with children inside apartment",
-     "d": "Nov 25, 2026",
-     "u": "foxsanantonio.com",
-     "k": "News",
-     "url": "https://foxsanantonio.com/news/local/watch-it-live-police-investigate-shooting-on-southeast-side"
-    }
-   ],
-   "more": "FOX 29 reports the woman had reported the alleged abuse before the shooting. KSAT reports a $5.5 million bond while FOX 29 reports bonds totaling $1 million, so the bond amount differs between the two outlets."
-  },
-  {
-   "headline": "Man killed on Bandera Road when a suspected drunk driver rear ended his car at a red light",
-   "summary": "A 29 year old man stopped at a red light in his Ford Mustang in the 8400 block of Bandera Road was rear ended around 2:20 a.m. Thursday by a Ford Fusion that police say was going at a high rate of speed. He died at a hospital. Police say the 36 year old Fusion driver showed signs of impairment and was taken to a hospital with minor injuries, and no one has been named or charged.",
-   "when": "Nov 26",
-   "pillar": "C",
-   "kind": "Update",
-   "status": "Reported",
-   "first_seen": "2026-11-26T11:10:00-06:00",
-   "refs": [
-    {
-     "n": "KSAT",
-     "t": "SAPD: Man killed, suspected intoxicated driver hospitalized after rear-end crash",
-     "d": "Nov 26, 2026",
-     "k": "News",
-     "u": "ksat.com",
-     "url": "https://www.ksat.com/news/local/2026/11/26/sapd-man-killed-suspected-intoxicated-driver-hospitalized-after-rear-end-crash/",
-     "f": "KSAT has the police account, including that a third car stopped ahead of the Mustang was not hurt."
-    }
-   ]
-  },
-  {
-   "headline": "Woman and her boyfriend found dead in a far West Side home in an apparent murder suicide",
-   "summary": "Deputies called about 3 a.m. Wednesday to a home off Frontier Eagle near Loop 1604 found a woman in her mid 30s and a man in his 40s dead upstairs with gunshot wounds. Sheriff Javier Salazar said investigators believe, in preliminary findings, that the woman shot her boyfriend and then herself, and that a 12 year old found them. Six adults and seven children were in the home, and neither adult has been publicly identified.",
-   "when": "Nov 25",
-   "pillar": "C",
-   "kind": "Update",
-   "status": "Verified",
-   "first_seen": "2026-11-25T14:05:00-06:00",
-   "refs": [
-    {
-     "n": "FOX 29 San Antonio",
-     "t": "12-year-old discovers mother, boyfriend dead in apparent murder-suicide",
-     "d": "Nov 25, 2026",
-     "u": "foxsanantonio.com",
-     "k": "News",
-     "url": "https://foxsanantonio.com/news/local/watch-it-live-shooting-on-far-west-side"
-    },
-    {
-     "n": "KSAT",
-     "t": "BCSO to provide details on shooting on far West Side",
-     "d": "Nov 25, 2026",
-     "u": "ksat.com",
-     "k": "News",
-     "url": "https://www.ksat.com/news/local/2026/11/25/bcso-to-provide-details-on-shooting-on-far-west-side/"
-    }
-   ]
-  },
-  {
-   "headline": "Man accused of holding a woman for two weeks in a Northeast Side drainage ditch",
-   "summary": "Michael Tyrone Whitehead, 40, is charged after an affidavit says he held a woman against her will for about two weeks in September in a drainage ditch on the Northeast Side. The affidavit says he put a shotgun against her temple and punched her, and that she was allowed to leave after promising to return. KSAT reports he was booked on an aggravated kidnapping charge after an arrest Sunday, while News 4 lists family assault charges, so which charges he faces is not confirmed.",
-   "when": "Nov 24",
-   "pillar": "C",
-   "kind": "Update",
-   "status": "Unconfirmed",
-   "first_seen": "2026-11-25T13:05:00-06:00",
-   "refs": [
-    {
-     "n": "KSAT",
-     "t": "Affidavit: Man held woman against her will for 2 weeks in Northeast Side drainage ditch",
-     "d": "Nov 24, 2026",
-     "u": "ksat.com",
-     "k": "News",
-     "url": "https://www.ksat.com/news/local/2026/11/25/affidavit-man-held-woman-against-her-will-for-2-weeks-in-northeast-side-drainage-ditch/"
-    },
-    {
-     "n": "News 4 San Antonio",
-     "t": "Suspect allegedly held victim captive in drainage ditch at gunpoint for two weeks",
-     "d": "Nov 24, 2026",
-     "u": "news4sanantonio.com",
-     "k": "News",
-     "url": "https://news4sanantonio.com/news/local/suspect-allegedly-held-victim-captive-in-drainage-ditch-at-gunpoint-for-two-weeks"
-    }
-   ]
-  }
- ],
+ "safety": [],
  "weather": [
   {
    "headline": "Sunny 67 on Black Friday and 72 Saturday before a windy, cooler Sunday",
@@ -1592,68 +1449,8 @@
  ],
  "events": [
   {
-   "headline": "Black Furday free pet adoptions at Animal Care Services",
-   "summary": "All available pets can be adopted for $0 from 11 a.m. to 7 p.m. at Animal Care Services, 4710 State Highway 151. Pets go home sterilized, microchipped and with first vaccines, and the shelter is closed Thanksgiving Day.",
-   "when": "Fri Nov 27, 11 AM to 7 PM",
-   "pillar": "C",
-   "kind": "Event",
-   "status": "Upcoming",
-   "first_seen": "2026-11-25T13:05:00-06:00",
-   "refs": [
-    {
-     "n": "City of San Antonio",
-     "t": "Shop For Love This Black “Furday” at Animal Care Services",
-     "d": "Nov 24, 2026",
-     "u": "sa.gov",
-     "k": "Official",
-     "url": "https://www.sa.gov/Directory/News-Releases/Shop-For-Love-This-Black-“Furday”-at-Animal-Care-Services"
-    }
-   ],
-   "doc": "https://www.sa.gov/Directory/News-Releases/Shop-For-Love-This-Black-“Furday”-at-Animal-Care-Services"
-  },
-  {
-   "headline": "Christmas in the Plaza at the Alamo",
-   "summary": "The holiday tree gathering runs 6 to 8 p.m. in Alamo Plaza, in front of the church facade, which is under scaffolding for restoration.",
-   "when": "Sat Nov 28, 6 to 8 PM",
-   "pillar": "A",
-   "kind": "Event",
-   "status": "Upcoming",
-   "first_seen": "2026-11-25T13:05:00-06:00",
-   "refs": [
-    {
-     "n": "San Antonio Report",
-     "t": "Visitors to the Alamo will have to remember what it looked like before scaffolding",
-     "d": "Nov 24, 2026",
-     "u": "sanantonioreport.org",
-     "k": "News",
-     "url": "https://sanantonioreport.org/san-antonio-alamo-facade-obscured-scaffolding-preservation-work-texas/"
-    }
-   ]
-  },
-  {
-   "headline": "Small Business Saturday and Holiday Lighting at Hemisfair",
-   "summary": "Hemisfair Park, 434 S. Alamo St., hosts a free evening of local vendors along East Nueva Street, a farmers market and food trucks. The park's annual Holiday Lighting Ceremony takes place during the event.",
-   "when": "Sat Nov 28, 5 to 10 PM",
-   "pillar": "C",
-   "kind": "Event",
-   "status": "Upcoming",
-   "first_seen": "2026-11-25T14:25:00-06:00",
-   "refs": [
-    {
-     "n": "San Antonio Current",
-     "t": "Hemisfair hosts Small Business Saturday & Holiday Lighting Ceremony this weekend",
-     "d": "Nov 24, 2026",
-     "u": "sacurrent.com",
-     "k": "News",
-     "url": "https://www.sacurrent.com/arts/things-to-do/hemisfair-hosts-small-business-saturday-holiday-lighting-ceremony-this-weekend/"
-    }
-   ],
-   "doc": "https://www.tpr.org/community-calendar/event/holidays-at-hemisfair-gift-market-12-11-2026-12-10-35",
-   "cost": "Free"
-  },
-  {
    "summary": "The 37th annual open air market at the Esperanza Peace and Justice Center, 922 San Pedro Ave., is free. Vendors come from San Antonio, Mexico, Guatemala and Colombia, with gifts focused on peace, justice and cultural preservation. Hours are 10 a.m. to 6 p.m. Friday and Saturday and noon to 6 p.m. Sunday.",
-   "when": "Fri Nov 27 to Sun Nov 29",
+   "when": "Fri Nov 27 to Sun Nov 29, 10 AM to 6 PM; Sun noon to 6 PM",
    "refs": [
     {
      "n": "San Antonio Current",
@@ -1670,83 +1467,6 @@
    "kind": "Event",
    "headline": "Esperanza Peace Market",
    "doc": "https://www.tpr.org/community-calendar/event/37th-annual-peace-market-mercado-de-paz-10-11-2026-09-50-14"
-  },
-  {
-   "summary": "Free market at the Tobin Center, 100 Auditorium Circle, with more than 80 local artisans selling home decor, baked goods and jewelry. It includes photos with Santa and a mechanical reindeer ride.",
-   "when": "Sat Nov 28, 10 am to 4 pm",
-   "refs": [
-    {
-     "n": "San Antonio Current",
-     "t": "San Antonio markets offer handmade gifts and an alternative to Black Friday consumerism",
-     "d": "Nov 24, 2026",
-     "u": "sacurrent.com",
-     "k": "News",
-     "url": "https://www.sacurrent.com/arts/things-to-do/san-antonio-markets-offer-handmade-gifts-and-an-alternative-to-black-friday-consumerism/"
-    }
-   ],
-   "first_seen": "2026-11-24T14:55:00-06:00",
-   "pillar": "AC",
-   "status": "Upcoming",
-   "kind": "Event",
-   "headline": "Tobin Center Holiday Art Market"
-  },
-  {
-   "summary": "Free at Travis Park, 301 E. Travis St., from 4 to 7 p.m., with the tree lighting at 6 p.m.",
-   "when": "Fri Nov 27, 4 to 7 pm",
-   "refs": [
-    {
-     "n": "City of San Antonio",
-     "t": "Celebrate the Holidays in Downtown San Antonio",
-     "d": "Nov 18, 2026",
-     "u": "sa.gov",
-     "k": "Official",
-     "url": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026"
-    }
-   ],
-   "first_seen": "2026-11-23T08:00:00-06:00",
-   "pillar": "AC",
-   "status": "Upcoming",
-   "kind": "Event",
-   "headline": "H-E-B Christmas Tree Lighting"
-  },
-  {
-   "headline": "Pearl tree lighting with TEAMability",
-   "summary": "TEAMability, a San Antonio group serving children with disabilities and their families, will light the Pearl's tree at 303 Pearl Parkway. More than 12 of its families are registered to take part, and Pearl's ice rink is open 4 to 10 p.m. that day.",
-   "when": "Fri Nov 27, 5:45 PM",
-   "pillar": "C",
-   "kind": "Event",
-   "status": "Upcoming",
-   "first_seen": "2026-11-25T14:05:00-06:00",
-   "refs": [
-    {
-     "n": "Texas Public Radio",
-     "t": "San Antonio's TEAMability lights up the Historic Pearl in tree lighting ceremony",
-     "d": "Nov 24, 2026",
-     "u": "tpr.org",
-     "k": "News",
-     "url": "https://www.tpr.org/news/2026-11-24/san-antonios-teamability-lights-up-the-historic-pearl-in-tree-lighting-ceremony"
-    }
-   ]
-  },
-  {
-   "summary": "The ticketed parade starts at the Tobin Center at 6 p.m. A live broadcast runs at 7:05 p.m. from the Arneson River Theatre at La Villita.",
-   "when": "Fri Nov 27, 6 pm",
-   "refs": [
-    {
-     "n": "City of San Antonio",
-     "t": "Celebrate the Holidays in Downtown San Antonio",
-     "d": "Nov 18, 2026",
-     "u": "sa.gov",
-     "k": "Official",
-     "url": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026"
-    }
-   ],
-   "first_seen": "2026-11-23T08:00:00-06:00",
-   "pillar": "AC",
-   "status": "Upcoming",
-   "kind": "Event",
-   "headline": "Ford Holiday River Parade",
-   "doc": "https://www.thesanantonioriverwalk.com/events/ford-holiday-river-parade/"
   },
   {
    "summary": "Lights run along the River Walk from Nov 27 to Jan 11. Texas Public Radio's guide lists an end date of Jan 7, while the city's release says Jan 11.",
@@ -1768,46 +1488,8 @@
    "headline": "River Walk Holiday Lights"
   },
   {
-   "summary": "Free live music at Market Square, 514 W. Commerce St., with a Musician's Blessing from noon to 1:30 p.m.",
-   "when": "Sat Nov 28, 10 am to 6 pm",
-   "refs": [
-    {
-     "n": "City of San Antonio",
-     "t": "Celebrate the Holidays in Downtown San Antonio",
-     "d": "Nov 18, 2026",
-     "u": "sa.gov",
-     "k": "Official",
-     "url": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026"
-    }
-   ],
-   "first_seen": "2026-11-23T08:00:00-06:00",
-   "pillar": "AC",
-   "status": "Upcoming",
-   "kind": "Event",
-   "headline": "Celebracion Musical at Market Square"
-  },
-  {
-   "summary": "The market anchors the new Sacred Heart Heritage District on the West Side. The San Antonio Report reports it debuts Saturday, Nov 28, at 2203 W. Commerce St.",
-   "when": "Sat Nov 28",
-   "refs": [
-    {
-     "n": "San Antonio Report",
-     "t": "New Sacred Heart Heritage District to honor immigrant history, community in San Antonio",
-     "d": "Nov 20, 2026",
-     "u": "sanantonioreport.org",
-     "k": "News",
-     "url": "https://sanantonioreport.org/new-sacred-heart-heritage-district-immigrant-history-san-antonio/"
-    }
-   ],
-   "first_seen": "2026-11-23T08:00:00-06:00",
-   "pillar": "RC",
-   "status": "Upcoming",
-   "kind": "Event",
-   "headline": "Mercado Corazon del Pueblo opens"
-  },
-  {
    "summary": "An outdoor dining kickoff on Houston between Navarro and North St. Mary's. Houston closes 8 a.m. to 10 p.m.",
-   "when": "Thu Dec 3, 6:30 pm",
+   "when": "Thu Dec 3, 6:30 PM",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -1845,7 +1527,7 @@
   },
   {
    "summary": "Starts and ends at Hemisfair. Route streets close around 7:15 p.m. and reopen on a rolling basis.",
-   "when": "Fri Dec 4, 8 pm",
+   "when": "Fri Dec 4, 8 PM",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -1864,7 +1546,7 @@
   },
   {
    "summary": "Chili cook off at Legacy Park benefiting Hogs for the Cause, which supports families of children with pediatric cancer.",
-   "when": "Sat Dec 5, 12 to 6 pm",
+   "when": "Sat Dec 5, noon to 6 PM",
    "refs": [
     {
      "n": "Visit San Antonio",
@@ -1883,7 +1565,7 @@
   },
   {
    "summary": "Most route closures run roughly 6:45 a.m. to 2 p.m. and reopen on a rolling basis.",
-   "when": "Sun Dec 6, 7:15 am",
+   "when": "Sun Dec 6, 7:15 AM",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -1902,7 +1584,7 @@
   },
   {
    "summary": "Free evening at TPR headquarters, 321 W. Commerce St.",
-   "when": "Fri Dec 11, 6 to 10 pm",
+   "when": "Fri Dec 11, 6 to 10 PM",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -1940,7 +1622,7 @@
   },
   {
    "summary": "Tamale making tradition at Market Square.",
-   "when": "Sat Dec 12 to Sun Dec 13, 10 am to 6 pm",
+   "when": "Sat Dec 12 to Sun Dec 13, 10 AM to 6 PM",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -1959,7 +1641,7 @@
   },
   {
    "summary": "Seasonal vendors in Travis Park.",
-   "when": "Sat Dec 12, 4 to 9 pm",
+   "when": "Sat Dec 12, 4 to 9 PM",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -1997,7 +1679,7 @@
   },
   {
    "summary": "Another Travis Park holiday market.",
-   "when": "Sat Dec 19, 5 to 9 pm",
+   "when": "Sat Dec 19, 5 to 9 PM",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -2054,7 +1736,7 @@
   },
   {
    "summary": "College football bowl game at the Alamodome.",
-   "when": "Tue Dec 29, 8 pm",
+   "when": "Tue Dec 29, 8 PM",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -2073,7 +1755,7 @@
   },
   {
    "summary": "Free downtown celebration from 6 p.m. to midnight. The city's release does not list a specific venue.",
-   "when": "Thu Dec 31, 6 pm to midnight",
+   "when": "Thu Dec 31, 6 PM to midnight",
    "refs": [
     {
      "n": "City of San Antonio",
@@ -2233,9 +1915,444 @@
  "unions": [],
  "neighborhoods": [],
  "archive": {
-  "total": 46,
+  "total": 61,
   "since": "Nov 23",
   "items": [
+   {
+    "id": "A0135",
+    "sec": "Breaking",
+    "h": "Black Friday shoppers split between early store lines and online deals",
+    "p": "C",
+    "d": "Nov 26",
+    "left": "Nov 29",
+    "kind": "Update",
+    "status": "Reported",
+    "when": "Fri Nov 27",
+    "summary": "San Antonio shoppers are tackling Black Friday two ways, with some still lining up before dawn and others doing most of their buying online. One longtime early riser told KSAT the crowds have shrunk to about 20 people in line at stores. Many retailers started online deals days ahead and plan to keep promotions going through Cyber Monday.",
+    "refs": [
+     {
+      "n": "KSAT",
+      "t": "From store lines to online sales, San Antonio shoppers find their own way to tackle Black Friday",
+      "d": "Nov 26, 2026",
+      "k": "News",
+      "u": "ksat.com",
+      "url": "https://www.ksat.com/news/local/2026/11/27/from-store-lines-to-online-sales-san-antonio-shoppers-find-their-own-way-to-tackle-black-friday/",
+      "f": "Talks with local shoppers about how they plan their Black Friday."
+     }
+    ],
+    "t": "From store lines to online sales, San Antonio shoppers find their own way to tackle Black Friday",
+    "s": "KSAT",
+    "u": "https://www.ksat.com/news/local/2026/11/27/from-store-lines-to-online-sales-san-antonio-shoppers-find-their-own-way-to-tackle-black-friday/"
+   },
+   {
+    "id": "A0103",
+    "sec": "Top stories",
+    "h": "UTSA hosts Tulsa Friday, one win from hosting the American championship game",
+    "p": "SC",
+    "d": "Nov 25",
+    "left": "Nov 29",
+    "kind": "Announcement",
+    "status": "Verified",
+    "when": "Fri Nov 27, 11 AM",
+    "summary": "UTSA, 9 and 2 and alone in first place in the American at 6 and 1, closes the regular season against Tulsa at 11 a.m. Friday, Nov 27, at the Alamodome on ESPN. A win secures the right to host the American's football championship on Saturday, Dec 5. UTSA beat UAB 19 to 17 last Saturday to stay the league's only one loss team, and Friday is also Senior Day, with doors opening at 9:30 a.m.",
+    "refs": [
+     {
+      "n": "UTSA Athletics",
+      "t": "UTSA/Tulsa football game fan information",
+      "d": "Nov 25, 2026",
+      "u": "goutsa.com",
+      "k": "Official",
+      "url": "https://goutsa.com/news/2026/11/25/utsatulsa-football-game-fan-information"
+     },
+     {
+      "n": "San Antonio Express-News",
+      "t": "UTSA vs. Tulsa: 5 players to watch as Roadrunners look to secure home field for American championship",
+      "d": "Nov 24, 2026",
+      "u": "sports.yahoo.com",
+      "k": "News",
+      "url": "https://sports.yahoo.com/college-football/articles/utsa-vs-tulsa-5-players-230619970.html"
+     },
+     {
+      "n": "San Antonio Express-News",
+      "t": "UTSA continues to 'find a way,' beating UAB to sit atop American standings",
+      "d": "Nov 22, 2026",
+      "u": "sports.yahoo.com",
+      "k": "News",
+      "url": "https://sports.yahoo.com/articles/utsa-continues-way-beating-uab-075033630.html"
+     }
+    ],
+    "t": "UTSA/Tulsa football game fan information",
+    "s": "UTSA Athletics",
+    "u": "https://goutsa.com/news/2026/11/25/utsatulsa-football-game-fan-information"
+   },
+   {
+    "id": "A0100",
+    "sec": "Safety",
+    "h": "Man charged with murder after surrendering in South Side apartment shooting",
+    "p": "C",
+    "d": "Nov 26",
+    "left": "Nov 29",
+    "kind": "Update",
+    "status": "Verified",
+    "when": "Nov 25 to 26",
+    "summary": "Michael Anthony Jones, 41, turned himself in at SAPD's Central Substation and is charged with murder in Wednesday's shooting of a 36 year old woman at her apartment in the 6200 block of South New Braunfels Avenue. An arrest affidavit says she was shot at her front door while four of her children were home, and two of the children identified Jones as their father. Her boyfriend told police Jones also pointed the gun at him and pulled the trigger, but it did not fire. Jones also faces a charge of aggravated sexual assault of a child.",
+    "refs": [
+     {
+      "n": "KSAT",
+      "t": "Affidavit: Man arrested after fatally shooting woman in front of children at South Side apartment",
+      "d": "Nov 26, 2026",
+      "k": "News",
+      "u": "ksat.com",
+      "url": "https://www.ksat.com/news/local/2026/11/26/affidavit-man-arrested-after-fatally-shooting-woman-in-front-of-children-at-south-side-apartment/",
+      "f": "Has the arrest affidavit details, the murder charge and the $5.5 million bond."
+     },
+     {
+      "n": "FOX 29 San Antonio",
+      "t": "Mother of four gunned down after reporting alleged child sexual abuse, report says",
+      "d": "Nov 26, 2026",
+      "k": "News",
+      "u": "foxsanantonio.com",
+      "url": "https://foxsanantonio.com/news/local/mother-of-four-gunned-down-after-reporting-alleged-child-sexual-abuse-report-says-san-antonio-texas-police-investigation-evidence-arrest",
+      "f": "Links the shooting to the abuse report the woman had made and places it at an apartment complex near I-37."
+     },
+     {
+      "n": "KSAT",
+      "t": "Woman killed in South Side shooting; SAPD searching for shooter, police say",
+      "d": "Nov 25, 2026",
+      "u": "ksat.com",
+      "k": "News",
+      "url": "https://www.ksat.com/news/local/2026/11/25/woman-killed-in-south-side-shooting-sapd-searching-for-shooter-police-say/"
+     },
+     {
+      "n": "FOX 29 San Antonio",
+      "t": "Woman shot and killed in suspected love triangle with children inside apartment",
+      "d": "Nov 25, 2026",
+      "u": "foxsanantonio.com",
+      "k": "News",
+      "url": "https://foxsanantonio.com/news/local/watch-it-live-police-investigate-shooting-on-southeast-side"
+     }
+    ],
+    "t": "Affidavit: Man arrested after fatally shooting woman in front of children at South Side apartment",
+    "s": "KSAT",
+    "u": "https://www.ksat.com/news/local/2026/11/26/affidavit-man-arrested-after-fatally-shooting-woman-in-front-of-children-at-south-side-apartment/"
+   },
+   {
+    "id": "A0132",
+    "sec": "Safety",
+    "h": "Man killed on Bandera Road when a suspected drunk driver rear ended his car at a red light",
+    "p": "C",
+    "d": "Nov 26",
+    "left": "Nov 29",
+    "kind": "Update",
+    "status": "Reported",
+    "when": "Nov 26",
+    "summary": "A 29 year old man stopped at a red light in his Ford Mustang in the 8400 block of Bandera Road was rear ended around 2:20 a.m. Thursday by a Ford Fusion that police say was going at a high rate of speed. He died at a hospital. Police say the 36 year old Fusion driver showed signs of impairment and was taken to a hospital with minor injuries, and no one has been named or charged.",
+    "refs": [
+     {
+      "n": "KSAT",
+      "t": "SAPD: Man killed, suspected intoxicated driver hospitalized after rear-end crash",
+      "d": "Nov 26, 2026",
+      "k": "News",
+      "u": "ksat.com",
+      "url": "https://www.ksat.com/news/local/2026/11/26/sapd-man-killed-suspected-intoxicated-driver-hospitalized-after-rear-end-crash/",
+      "f": "KSAT has the police account, including that a third car stopped ahead of the Mustang was not hurt."
+     }
+    ],
+    "t": "SAPD: Man killed, suspected intoxicated driver hospitalized after rear-end crash",
+    "s": "KSAT",
+    "u": "https://www.ksat.com/news/local/2026/11/26/sapd-man-killed-suspected-intoxicated-driver-hospitalized-after-rear-end-crash/"
+   },
+   {
+    "id": "A0120",
+    "sec": "Safety",
+    "h": "Woman and her boyfriend found dead in a far West Side home in an apparent murder suicide",
+    "p": "C",
+    "d": "Nov 25",
+    "left": "Nov 29",
+    "kind": "Update",
+    "status": "Verified",
+    "when": "Nov 25",
+    "summary": "Deputies called about 3 a.m. Wednesday to a home off Frontier Eagle near Loop 1604 found a woman in her mid 30s and a man in his 40s dead upstairs with gunshot wounds. Sheriff Javier Salazar said investigators believe, in preliminary findings, that the woman shot her boyfriend and then herself, and that a 12 year old found them. Six adults and seven children were in the home, and neither adult has been publicly identified.",
+    "refs": [
+     {
+      "n": "FOX 29 San Antonio",
+      "t": "12-year-old discovers mother, boyfriend dead in apparent murder-suicide",
+      "d": "Nov 25, 2026",
+      "u": "foxsanantonio.com",
+      "k": "News",
+      "url": "https://foxsanantonio.com/news/local/watch-it-live-shooting-on-far-west-side"
+     },
+     {
+      "n": "KSAT",
+      "t": "BCSO to provide details on shooting on far West Side",
+      "d": "Nov 25, 2026",
+      "u": "ksat.com",
+      "k": "News",
+      "url": "https://www.ksat.com/news/local/2026/11/25/bcso-to-provide-details-on-shooting-on-far-west-side/"
+     }
+    ],
+    "t": "12-year-old discovers mother, boyfriend dead in apparent murder-suicide",
+    "s": "FOX 29 San Antonio",
+    "u": "https://foxsanantonio.com/news/local/watch-it-live-shooting-on-far-west-side"
+   },
+   {
+    "id": "A0101",
+    "sec": "Safety",
+    "h": "Man accused of holding a woman for two weeks in a Northeast Side drainage ditch",
+    "p": "C",
+    "d": "Nov 24",
+    "left": "Nov 29",
+    "kind": "Update",
+    "status": "Unconfirmed",
+    "when": "Nov 24",
+    "summary": "Michael Tyrone Whitehead, 40, is charged after an affidavit says he held a woman against her will for about two weeks in September in a drainage ditch on the Northeast Side. The affidavit says he put a shotgun against her temple and punched her, and that she was allowed to leave after promising to return. KSAT reports he was booked on an aggravated kidnapping charge after an arrest Sunday, while News 4 lists family assault charges, so which charges he faces is not confirmed.",
+    "refs": [
+     {
+      "n": "KSAT",
+      "t": "Affidavit: Man held woman against her will for 2 weeks in Northeast Side drainage ditch",
+      "d": "Nov 24, 2026",
+      "u": "ksat.com",
+      "k": "News",
+      "url": "https://www.ksat.com/news/local/2026/11/25/affidavit-man-held-woman-against-her-will-for-2-weeks-in-northeast-side-drainage-ditch/"
+     },
+     {
+      "n": "News 4 San Antonio",
+      "t": "Suspect allegedly held victim captive in drainage ditch at gunpoint for two weeks",
+      "d": "Nov 24, 2026",
+      "u": "news4sanantonio.com",
+      "k": "News",
+      "url": "https://news4sanantonio.com/news/local/suspect-allegedly-held-victim-captive-in-drainage-ditch-at-gunpoint-for-two-weeks"
+     }
+    ],
+    "t": "Affidavit: Man held woman against her will for 2 weeks in Northeast Side drainage ditch",
+    "s": "KSAT",
+    "u": "https://www.ksat.com/news/local/2026/11/25/affidavit-man-held-woman-against-her-will-for-2-weeks-in-northeast-side-drainage-ditch/"
+   },
+   {
+    "id": "A0118",
+    "sec": "Events",
+    "h": "Black Furday free pet adoptions at Animal Care Services",
+    "p": "C",
+    "d": "Nov 24",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Fri Nov 27, 11 AM to 7 PM",
+    "summary": "All available pets can be adopted for $0 from 11 a.m. to 7 p.m. at Animal Care Services, 4710 State Highway 151. Pets go home sterilized, microchipped and with first vaccines, and the shelter is closed Thanksgiving Day.",
+    "refs": [
+     {
+      "n": "City of San Antonio",
+      "t": "Shop For Love This Black “Furday” at Animal Care Services",
+      "d": "Nov 24, 2026",
+      "u": "sa.gov",
+      "k": "Official",
+      "url": "https://www.sa.gov/Directory/News-Releases/Shop-For-Love-This-Black-“Furday”-at-Animal-Care-Services"
+     }
+    ],
+    "t": "Shop For Love This Black “Furday” at Animal Care Services",
+    "s": "City of San Antonio",
+    "u": "https://www.sa.gov/Directory/News-Releases/Shop-For-Love-This-Black-“Furday”-at-Animal-Care-Services"
+   },
+   {
+    "id": "A0119",
+    "sec": "Events",
+    "h": "Christmas in the Plaza at the Alamo",
+    "p": "A",
+    "d": "Nov 24",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Sat Nov 28, 6 to 8 PM",
+    "summary": "The holiday tree gathering runs 6 to 8 p.m. in Alamo Plaza, in front of the church facade, which is under scaffolding for restoration.",
+    "refs": [
+     {
+      "n": "San Antonio Report",
+      "t": "Visitors to the Alamo will have to remember what it looked like before scaffolding",
+      "d": "Nov 24, 2026",
+      "u": "sanantonioreport.org",
+      "k": "News",
+      "url": "https://sanantonioreport.org/san-antonio-alamo-facade-obscured-scaffolding-preservation-work-texas/"
+     }
+    ],
+    "t": "Visitors to the Alamo will have to remember what it looked like before scaffolding",
+    "s": "San Antonio Report",
+    "u": "https://sanantonioreport.org/san-antonio-alamo-facade-obscured-scaffolding-preservation-work-texas/"
+   },
+   {
+    "id": "A0127",
+    "sec": "Events",
+    "h": "Small Business Saturday and Holiday Lighting at Hemisfair",
+    "p": "C",
+    "d": "Nov 24",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Sat Nov 28, 5 to 10 PM",
+    "summary": "Hemisfair Park, 434 S. Alamo St., hosts a free evening of local vendors along East Nueva Street, a farmers market and food trucks. The park's annual Holiday Lighting Ceremony takes place during the event.",
+    "refs": [
+     {
+      "n": "San Antonio Current",
+      "t": "Hemisfair hosts Small Business Saturday & Holiday Lighting Ceremony this weekend",
+      "d": "Nov 24, 2026",
+      "u": "sacurrent.com",
+      "k": "News",
+      "url": "https://www.sacurrent.com/arts/things-to-do/hemisfair-hosts-small-business-saturday-holiday-lighting-ceremony-this-weekend/"
+     }
+    ],
+    "t": "Hemisfair hosts Small Business Saturday & Holiday Lighting Ceremony this weekend",
+    "s": "San Antonio Current",
+    "u": "https://www.tpr.org/community-calendar/event/holidays-at-hemisfair-gift-market-12-11-2026-12-10-35"
+   },
+   {
+    "id": "A0098",
+    "sec": "Events",
+    "h": "Tobin Center Holiday Art Market",
+    "p": "AC",
+    "d": "Nov 24",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Sat Nov 28, 10 am to 4 pm",
+    "summary": "Free market at the Tobin Center, 100 Auditorium Circle, with more than 80 local artisans selling home decor, baked goods and jewelry. It includes photos with Santa and a mechanical reindeer ride.",
+    "refs": [
+     {
+      "n": "San Antonio Current",
+      "t": "San Antonio markets offer handmade gifts and an alternative to Black Friday consumerism",
+      "d": "Nov 24, 2026",
+      "u": "sacurrent.com",
+      "k": "News",
+      "url": "https://www.sacurrent.com/arts/things-to-do/san-antonio-markets-offer-handmade-gifts-and-an-alternative-to-black-friday-consumerism/"
+     }
+    ],
+    "t": "San Antonio markets offer handmade gifts and an alternative to Black Friday consumerism",
+    "s": "San Antonio Current",
+    "u": "https://www.sacurrent.com/arts/things-to-do/san-antonio-markets-offer-handmade-gifts-and-an-alternative-to-black-friday-consumerism/"
+   },
+   {
+    "id": "A0046",
+    "sec": "Events",
+    "h": "H-E-B Christmas Tree Lighting",
+    "p": "AC",
+    "d": "Nov 18",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Fri Nov 27, 4 to 7 pm",
+    "summary": "Free at Travis Park, 301 E. Travis St., from 4 to 7 p.m., with the tree lighting at 6 p.m.",
+    "refs": [
+     {
+      "n": "City of San Antonio",
+      "t": "Celebrate the Holidays in Downtown San Antonio",
+      "d": "Nov 18, 2026",
+      "u": "sa.gov",
+      "k": "Official",
+      "url": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026"
+     }
+    ],
+    "t": "Celebrate the Holidays in Downtown San Antonio",
+    "s": "City of San Antonio",
+    "u": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026"
+   },
+   {
+    "id": "A0122",
+    "sec": "Events",
+    "h": "Pearl tree lighting with TEAMability",
+    "p": "C",
+    "d": "Nov 24",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Fri Nov 27, 5:45 PM",
+    "summary": "TEAMability, a San Antonio group serving children with disabilities and their families, will light the Pearl's tree at 303 Pearl Parkway. More than 12 of its families are registered to take part, and Pearl's ice rink is open 4 to 10 p.m. that day.",
+    "refs": [
+     {
+      "n": "Texas Public Radio",
+      "t": "San Antonio's TEAMability lights up the Historic Pearl in tree lighting ceremony",
+      "d": "Nov 24, 2026",
+      "u": "tpr.org",
+      "k": "News",
+      "url": "https://www.tpr.org/news/2026-11-24/san-antonios-teamability-lights-up-the-historic-pearl-in-tree-lighting-ceremony"
+     }
+    ],
+    "t": "San Antonio's TEAMability lights up the Historic Pearl in tree lighting ceremony",
+    "s": "Texas Public Radio",
+    "u": "https://www.tpr.org/news/2026-11-24/san-antonios-teamability-lights-up-the-historic-pearl-in-tree-lighting-ceremony"
+   },
+   {
+    "id": "A0047",
+    "sec": "Events",
+    "h": "Ford Holiday River Parade",
+    "p": "AC",
+    "d": "Nov 18",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Fri Nov 27, 6 pm",
+    "summary": "The ticketed parade starts at the Tobin Center at 6 p.m. A live broadcast runs at 7:05 p.m. from the Arneson River Theatre at La Villita.",
+    "refs": [
+     {
+      "n": "City of San Antonio",
+      "t": "Celebrate the Holidays in Downtown San Antonio",
+      "d": "Nov 18, 2026",
+      "u": "sa.gov",
+      "k": "Official",
+      "url": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026"
+     }
+    ],
+    "t": "Celebrate the Holidays in Downtown San Antonio",
+    "s": "City of San Antonio",
+    "u": "https://www.thesanantonioriverwalk.com/events/ford-holiday-river-parade/"
+   },
+   {
+    "id": "A0049",
+    "sec": "Events",
+    "h": "Celebracion Musical at Market Square",
+    "p": "AC",
+    "d": "Nov 18",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Sat Nov 28, 10 am to 6 pm",
+    "summary": "Free live music at Market Square, 514 W. Commerce St., with a Musician's Blessing from noon to 1:30 p.m.",
+    "refs": [
+     {
+      "n": "City of San Antonio",
+      "t": "Celebrate the Holidays in Downtown San Antonio",
+      "d": "Nov 18, 2026",
+      "u": "sa.gov",
+      "k": "Official",
+      "url": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026"
+     }
+    ],
+    "t": "Celebrate the Holidays in Downtown San Antonio",
+    "s": "City of San Antonio",
+    "u": "https://www.sa.gov/Directory/News-Releases/Celebrate-the-Holidays-in-Downtown-San-Antonio-2026"
+   },
+   {
+    "id": "A0050",
+    "sec": "Events",
+    "h": "Mercado Corazon del Pueblo opens",
+    "p": "RC",
+    "d": "Nov 20",
+    "left": "Nov 29",
+    "kind": "Event",
+    "status": "Upcoming",
+    "when": "Sat Nov 28",
+    "summary": "The market anchors the new Sacred Heart Heritage District on the West Side. The San Antonio Report reports it debuts Saturday, Nov 28, at 2203 W. Commerce St.",
+    "refs": [
+     {
+      "n": "San Antonio Report",
+      "t": "New Sacred Heart Heritage District to honor immigrant history, community in San Antonio",
+      "d": "Nov 20, 2026",
+      "u": "sanantonioreport.org",
+      "k": "News",
+      "url": "https://sanantonioreport.org/new-sacred-heart-heritage-district-immigrant-history-san-antonio/"
+     }
+    ],
+    "t": "New Sacred Heart Heritage District to honor immigrant history, community in San Antonio",
+    "s": "San Antonio Report",
+    "u": "https://sanantonioreport.org/new-sacred-heart-heritage-district-immigrant-history-san-antonio/"
+   },
    {
     "id": "A0007",
     "sec": "Compare",
