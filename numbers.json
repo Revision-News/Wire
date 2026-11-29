@@ -1,6 +1,6 @@
 {
 "months": {
-"2026-11": 148
+"2026-11": 154
 },
 "nos": {
 "18-wheeler-explosion-on-i-35-killed-a-local-trucker-medical-examiner-s": {
@@ -34,6 +34,10 @@
 "ball-elementary-teacher-named-ksat-s-november-educator-of-the-month": {
 "day": "2026-11-25",
 "no": "11.116.0"
+},
+"baylor-hires-utsa-coach-jeff-traylor-days-before-utsa-hosts-the-americ": {
+"day": "2026-11-29",
+"no": "11.149.0"
 },
 "bermudair-adds-nonstop-flights-from-san-antonio-to-belize-city-and-gra": {
 "day": "2026-11-24",
@@ -163,6 +167,10 @@
 "day": "2026-11-24",
 "no": "11.063.0"
 },
+"driver-sought-after-a-woman-crossing-austin-and-10th-streets-is-killed": {
+"day": "2026-11-29",
+"no": "11.151.0"
+},
 "driver-still-sought-after-15-year-old-on-a-scooter-was-killed-in-a-hit": {
 "day": "2026-11-25",
 "no": "11.117.0"
@@ -234,6 +242,10 @@
 "hunt-for-missing-16-year-old-karia-shay-ledesma-continues": {
 "day": "2026-11-24",
 "no": "11.029.0"
+},
+"husband-charged-with-tampering-as-deputies-search-for-missing-east-bex": {
+"day": "2026-11-29",
+"no": "11.152.0"
 },
 "ice-arrest-at-a-city-waste-site-draws-councilman-galvan-s-response": {
 "day": "2026-11-24",
@@ -527,6 +539,10 @@
 "day": "2026-11-24",
 "no": "11.009.0"
 },
+"utsa-hosts-the-american-football-championship-at-the-alamodome": {
+"day": "2026-11-29",
+"no": "11.154.0"
+},
 "utsa-hosts-tulsa-friday-one-win-from-hosting-the-american-championship": {
 "day": "2026-11-25",
 "no": "11.140.0"
@@ -579,9 +595,17 @@
 "day": "2026-11-24",
 "no": "11.008.0"
 },
+"wind-eases-sunday-afternoon-before-the-coldest-morning-of-the-week-mon": {
+"day": "2026-11-29",
+"no": "11.153.0"
+},
 "woman-and-her-boyfriend-found-dead-in-a-far-west-side-home-in-an-appar": {
 "day": "2026-11-25",
 "no": "11.129.0"
+},
+"woman-and-two-girls-killed-in-east-side-crash-police-blame-on-an-intox": {
+"day": "2026-11-29",
+"no": "11.150.0"
 },
 "woman-shot-and-killed-at-a-south-side-apartment-police-search-for-a-40": {
 "day": "2026-11-25",
