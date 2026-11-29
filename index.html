@@ -422,6 +422,93 @@ html.pub .story.top .rank{opacity:1;color:var(--c)}
 .row.l-memo .refs{background:var(--mus2) !important;border-top-color:var(--musink) !important}
 .row.l-memo .qb{border-left-color:var(--musink) !important}
 
+
+
+/* Only the cards on screen and just past it are drawn: the browser skips the layout and painting of every card far off screen and
+   remembers its size, so nothing on the board moves. Copies in the roll-off and the open story are always drawn. */
+#track > .copy > .mason > *{contain-intrinsic-size:auto 300px}
+html.cvon #track > .copy > .mason > *{content-visibility:auto}
+.roll3d .mason > *,.popwrap .mason > *,.popwrap .row,.popwrap .story{content-visibility:visible !important}
+
+/* Story number concept: the engraving is bigger and opens a panel over the open card that reads the number and lists the stories
+   connected to it */
+.refs .wqp{height:calc(var(--u)*3.5)}
+.refs .wqp b{font-size:calc(var(--u)*1.8);padding:0 calc(var(--u)*.85)}
+.popwrap .refs .wqp{pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.popwrap .refs .wqp:active{transform:translateY(1px)}
+.snx{position:absolute;inset:0;z-index:40;pointer-events:none}
+.snx-dim{position:absolute;inset:0;background:rgba(200,200,200,.8);backdrop-filter:grayscale(1);-webkit-backdrop-filter:grayscale(1);opacity:0;transition:opacity .25s ease;pointer-events:auto}
+.snx.on .snx-dim{opacity:1}
+/* the engraving itself grows: same border, same colors, its top row is the number as it sits on the card */
+.snx-g{position:absolute;overflow:hidden;box-sizing:border-box;pointer-events:auto;cursor:pointer;font-family:'Hando',sans-serif;border-style:solid;transition:width .38s cubic-bezier(.65,0,.35,1),height .38s cubic-bezier(.65,0,.35,1),top .38s cubic-bezier(.65,0,.35,1),left .38s cubic-bezier(.65,0,.35,1)}
+.snx-g.on{background:#C9A46B;color:#3A220E;border-color:#0D0F12}
+.snx-g.off{background:#E4E3DF;color:rgba(13,15,18,.55);border-color:rgba(13,15,18,.55)}
+html.dark .snx-g.off{background:#2A2C30;color:rgba(232,232,232,.6);border-color:rgba(232,232,232,.6)}
+.snx-in{position:absolute;top:0;right:0}
+.snx-top{display:flex;align-items:stretch;justify-content:flex-end}
+.snx-top b{display:flex;align-items:center;white-space:nowrap;font-weight:900;letter-spacing:.05em;box-sizing:border-box;transition:font-size .38s cubic-bezier(.65,0,.35,1),height .38s cubic-bezier(.65,0,.35,1),padding .38s cubic-bezier(.65,0,.35,1)}
+.snx-g.on .snx-top .bn{background:#0D0F12;color:#C9A46B}
+.snx-top .bx{flex:1;justify-content:flex-start;font:700 .78em/1.25 'Hando',sans-serif;letter-spacing:.02em;white-space:normal;padding:0 .9em;opacity:.85}
+.snx-sec{border-top:1px solid currentColor}
+.snx-cols{display:grid;grid-template-columns:repeat(3,1fr)}
+.snx-cols > div{padding:.7em .8em .8em}
+.snx-cols > div + div{border-left:1px solid currentColor}
+.snx-cols i{display:block;font:800 .62em/1 'Hando',sans-serif;letter-spacing:.18em;font-style:normal;opacity:.75}
+.snx-cols strong{display:block;font:900 1.7em/1.05 'Hando',sans-serif;margin:.25em 0 .1em}
+.snx-cols span{font:600 .8em/1.3 'Hando',sans-serif}
+.snx-t{padding:.8em .9em .9em;font:500 .92em/1.45 'Hando',sans-serif}
+.snx-t p{margin:0}.snx-t p + p{margin-top:.55em}
+/* Event countdown: replaces the SPARC tag. On the board: flap cards (days, hours, minutes) with their labels, no rig.
+   Black: more than a day. Amber: within a day. Red: within 8 hours. Green: under way. Gray: ended. Open, the flaps climb above the
+   title and grow; once they clear the card's top line two poles draw up to hold them, then the rod; the word cards hang off the right pole.
+   The split line across a flap only shows while it flips. */
+.row.l-ev:has(.evc) .spl{display:none !important}
+.row.l-ev:has(.evc) .rh{padding-right:calc(var(--u)*19) !important}
+.evc{--k:1;--fh:calc(var(--u)*3.41*var(--k));--fw:calc(var(--u)*2.41*var(--k));--pw:calc(var(--u)*.309);--ry:calc(var(--u)*2.0);--fy:calc(var(--u)*.864);
+  position:absolute;pointer-events:none;right:calc(var(--u)*.835);top:calc(var(--u)*-.4);width:calc(var(--u)*17.53);height:calc(var(--u)*5.679);font-family:'Hando',sans-serif}
+.evc .epl,.evc .erod{position:absolute;background:#0D0F12;display:none}
+.evc .epl{width:var(--pw)}.evc .epl.el{left:0}.evc .epl.er{right:0}
+.evc .erod{left:0;right:0;height:var(--pw);top:var(--ry)}
+.evc .efr{--frr:calc(var(--u)*.165);--frw:calc(var(--u)*16.4);position:absolute;right:var(--frr);width:var(--frw);top:var(--fy);display:flex;justify-content:space-between}
+.evc .eu{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.37*var(--k))}
+.evc .eds{display:flex;gap:calc(var(--u)*.247)}
+.evc .ef{position:relative;display:block;width:var(--fw);height:var(--fh);font:800 calc(var(--fh)*.74)/1 'Hando',sans-serif;color:#fff;text-align:center;font-variant-numeric:tabular-nums;transition:width .5s cubic-bezier(.65,0,.35,1),height .5s cubic-bezier(.65,0,.35,1),font-size .5s cubic-bezier(.65,0,.35,1)}
+.evc .ef > *{position:absolute;left:0;right:0;height:50%;overflow:hidden;background:var(--ec,#0D0F12);transition:background-color .4s ease}
+.evc .ef > * > span{display:block;box-sizing:border-box;padding-top:calc(var(--fh)*.1);height:var(--fh);line-height:var(--fh);transition:height .5s cubic-bezier(.65,0,.35,1),line-height .5s cubic-bezier(.65,0,.35,1)}
+.evc .ef .eht,.evc .ef .ehft{top:0;border-radius:2px 2px 0 0}.evc .ef .ehb,.evc .ef .ehfb{bottom:0;border-radius:0 0 2px 2px}
+.evc .ef .ehb > span,.evc .ef .ehfb > span{margin-top:calc(var(--fh)*-.5)}
+.evc .ef .ehft{transform-origin:50% 100%;z-index:3;backface-visibility:hidden;visibility:hidden}
+.evc .ef .ehfb{transform-origin:50% 0;z-index:3;transform:rotateX(90deg);backface-visibility:hidden;visibility:hidden}
+.evc .ef::after{content:'';position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.35);z-index:5;opacity:0;transition:opacity .12s ease}
+.evc .ef.ego::after{opacity:1;transition-duration:.06s}.evc .ef.ego{perspective:calc(var(--u)*20)}
+.evc .ef > .efv{top:0;height:100%;border-radius:2px;box-sizing:border-box;padding-top:calc(var(--fh)*.1);line-height:var(--fh);transition:background-color .4s ease,line-height .5s cubic-bezier(.65,0,.35,1)}
+.evc .ef.ego .ehft,.evc .ef.ego .ehfb{visibility:visible}
+.evc .ef.ego .ehft{animation:evcT .16s ease-in forwards}.evc .ef.ego .ehfb{animation:evcB .16s .16s ease-out forwards}
+@keyframes evcT{to{transform:rotateX(-90deg)}}@keyframes evcB{to{transform:rotateX(0)}}
+.evc .elb{font:800 calc(var(--u)*1.1*var(--k))/1 'Hando',sans-serif;letter-spacing:.14em;margin-right:-.14em;color:#0D0F12;transition:font-size .5s cubic-bezier(.65,0,.35,1)}
+.evc .ew{position:absolute;right:calc(var(--u)*1.173);white-space:nowrap;background:var(--ec,#0D0F12);color:#fff;font:800 calc(var(--u)*1.75)/calc(var(--u)*3) 'Hando',sans-serif;letter-spacing:.16em;padding:0 calc(var(--u)*.95) 0 calc(var(--u)*.95 + .16em);border-radius:2px;
+  transform-origin:100% 50%;transform:scaleX(0);opacity:0;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .15s ease,background-color .4s ease}
+.evc .ew i{position:absolute;right:calc(var(--u)*-1.173);top:calc(var(--u)*1.35);width:calc(var(--u)*1.173);height:var(--pw);background:#0D0F12}
+.evc .ew0{top:calc(var(--u)*9.6)}.evc .ew1{top:calc(var(--u)*13.1)}
+/* open: the rig sits in its raised box from the moment the card is picked up, its flaps placed exactly where they sit on the board */
+.popwrap .row.l-ev.evc0 .evc{z-index:3;top:calc(var(--u)*-22.6);right:calc(var(--u)*1.328);width:calc(var(--u)*24);height:calc(var(--u)*22.2)}
+.popwrap .row.l-ev.evc0 .evc .efr{--fy:calc(var(--u)*23.064);--frr:calc(var(--u)*-.328)}
+.popwrap .row.l-ev.evcm .evc .efr{transition:top .5s cubic-bezier(.65,0,.35,1),right .5s cubic-bezier(.65,0,.35,1),width .5s cubic-bezier(.65,0,.35,1)}
+.popwrap .row.l-ev:not(.evcm) .evc *{transition:none !important}
+.popwrap .row.l-ev.evcx .evc{--k:1.3;--ry:calc(var(--u)*2.48)}
+.popwrap .row.l-ev.evcx .evc .efr{--fy:calc(var(--u)*1);--frr:calc(var(--u)*1.35);--frw:calc(var(--u)*21.3)}
+.popwrap .row.l-ev.evc0 .evc .epl{display:block;top:auto;bottom:0;height:0;transition:height .3s cubic-bezier(.2,.8,.2,1)}
+.popwrap .row.l-ev.evc0 .evc.ovl .epl.el{bottom:calc(var(--u)*13.1)}
+.popwrap .row.l-ev.evcp .evc .epl{height:calc(100% - var(--ry))}
+.popwrap .row.l-ev.evcp .evc.ovl .epl.el{height:calc(100% - var(--ry) - var(--u)*13.1)}
+.popwrap .row.l-ev.evc0 .evc .erod{display:block;opacity:0;transition:opacity .15s ease}
+.popwrap .row.l-ev.evcr .evc .erod{opacity:1}
+.popwrap .row.l-ev.evcw .evc .ew{transform:scaleX(1);opacity:1}
+.popwrap .row.l-ev.evcw .evc .ew1{transition-delay:.08s}
+.popwrap .row.l-ev.evcf .evc .eu{animation:evcUp .55s cubic-bezier(.2,.8,.2,1)}
+.popwrap .row.l-ev.evcf .evc .ef::after{animation:evcL .55s linear}
+@keyframes evcUp{0%{transform:perspective(calc(var(--u)*30)) rotateX(-160deg)}100%{transform:perspective(calc(var(--u)*30)) rotateX(0)}}
+@keyframes evcL{0%,75%{opacity:1}100%{opacity:0}}
 /* Event title (J2): one tab on the right of the card's top edge. The board's SPARC tag fades as the card is picked up. The calendar box
    (month and weekday over day and time) rises out of the stub, slides right and lands; its black bar then keeps going to the right edge,
    where the SPARC letters come back with the lit one spelled out in white. EVENT fills the space below. The stub folds away. */
@@ -430,16 +517,16 @@ html.pub .story.top .rank{opacity:1;color:var(--c)}
   transition:transform .3s cubic-bezier(.65,0,.35,1),opacity .1s ease,left .45s cubic-bezier(.65,0,.35,1),clip-path .45s cubic-bezier(.65,0,.35,1)}
 .popwrap .row.l-ev .evt.rise{transform:none;opacity:1}
 .popwrap .row.l-ev .evt.bar{clip-path:inset(0 0 0 0)}
-.popwrap .row.l-ev .evt .eb,.popwrap .row.l-ev .evt .el{display:flex;align-items:stretch;white-space:nowrap;box-sizing:border-box;margin:0 calc(-1 * var(--cbl));padding:0 calc(var(--u)*1.6 + var(--cbl))}
+.popwrap .row.l-ev .evt .eb,.popwrap .row.l-ev .evt .el{display:flex;align-items:stretch;white-space:nowrap;box-sizing:border-box;margin:0 calc(-1 * var(--cbl));padding:0 calc(var(--u)*1.1 + var(--cbl))}
 .popwrap .row.l-ev .evt .eb{flex:none;height:calc(var(--u)*4.2);background:#0D0F12;color:#fff;font:900 calc(var(--u)*2.15)/1 'Hando',sans-serif;letter-spacing:.18em;text-transform:uppercase}
 .popwrap .row.l-ev .evt .el{flex:1;color:#0D0F12}
 .popwrap .row.l-ev .evt .c1{flex:none;width:var(--c1w);display:flex;align-items:center;justify-content:center}
 .popwrap .row.l-ev .evt .c2{flex:none;width:var(--c2w);display:flex;align-items:center;justify-content:center}
 .popwrap .row.l-ev .evt .el .c1,.popwrap .row.l-ev .evt .el .c2{align-items:flex-end;padding-bottom:calc(var(--u)*1.5)}
-.popwrap .row.l-ev .evt .sep{flex:none;width:max(1px,calc(var(--u)*.35));margin:0 calc(var(--u)*1.4);align-self:stretch}
+.popwrap .row.l-ev .evt .sep{flex:none;width:max(1px,calc(var(--u)*.35));margin:0 calc(var(--u)*1);align-self:stretch}
 .popwrap .row.l-ev .evt .eb .sep{background:rgba(255,255,255,.4);margin-top:calc(var(--u)*1)}
 .popwrap .row.l-ev .evt .el .sep{background:#0D0F12;margin-bottom:calc(var(--u)*1.2)}
-.popwrap .row.l-ev .evt .lt{margin-left:auto;padding-left:calc(var(--u)*2);display:flex;align-items:center;gap:.5em;margin-right:-.18em}
+.popwrap .row.l-ev .evt .lt{margin-left:auto;padding-left:calc(var(--u)*1.2);display:flex;align-items:center;gap:.4em;margin-right:-.18em}
 .popwrap .row.l-ev .evt .lt b{font:inherit;color:#fff;opacity:0;transition:opacity .3s ease,color .45s cubic-bezier(.65,0,.35,1)}
 .popwrap .row.l-ev .evt.bar .lt b{opacity:1}
 .popwrap .row.l-ev .evt .lt b.on{display:flex}
@@ -449,7 +536,7 @@ html.pub .story.top .rank{opacity:1;color:var(--c)}
 .popwrap .row.l-ev .evt.spell .lt .rest{max-width:var(--rw)}
 .popwrap .row.l-ev .evt .el .c1 b{font:900 calc(var(--u)*7.4)/.8 'Hando',sans-serif}
 .popwrap .row.l-ev .evt .el .c2 strong{font:900 calc(var(--u)*4.6)/.8 'Hando',sans-serif;letter-spacing:.02em;text-transform:uppercase}
-.popwrap .row.l-ev .evt .el em{margin-left:auto;padding-left:calc(var(--u)*2);align-self:center;font:900 calc(var(--u)*7.2)/.8 'Hando',sans-serif;font-style:normal;letter-spacing:.06em;margin-right:-.06em;text-transform:uppercase;color:var(--teal);opacity:0;transition:opacity .25s ease}
+.popwrap .row.l-ev .evt .el em{margin-left:auto;padding-left:calc(var(--u)*1.2);align-self:center;font:900 calc(var(--u)*7.2)/.8 'Hando',sans-serif;font-style:normal;letter-spacing:.06em;margin-right:-.06em;text-transform:uppercase;color:var(--teal);opacity:0;transition:opacity .25s ease}
 .popwrap .row.l-ev .evt.ev .el em{opacity:1}
 .popwrap .row.l-ev.evx0{border-top-color:#fff !important;transition:border-top-color .3s ease}
 .popwrap .row.l-ev.evx{transition:grid-template-columns .34s cubic-bezier(.65,0,.35,1)}
@@ -462,7 +549,8 @@ html.pub .story.top .rank{opacity:1;color:var(--c)}
   border-left:0 solid #0D0F12 !important;border-left-width:var(--mbl,0px) !important;border-right-width:var(--mbr) !important;
   transition:left var(--md) cubic-bezier(.65,0,.35,1),top var(--md) cubic-bezier(.65,0,.35,1),width var(--md) cubic-bezier(.65,0,.35,1),height var(--md) cubic-bezier(.65,0,.35,1),border-left-width var(--md) cubic-bezier(.65,0,.35,1) !important}
 .popwrap .row.l-ev .stub.cal.evmv > *,.popwrap .row.l-ev .stub.cal.evmv em > *{position:absolute !important;margin:0 !important;padding:0 !important;white-space:nowrap !important;line-height:1 !important;text-align:left !important;width:auto !important;display:block !important;
-  transition:left var(--md) cubic-bezier(.65,0,.35,1),top var(--md) cubic-bezier(.65,0,.35,1),font-size var(--md) cubic-bezier(.65,0,.35,1),letter-spacing var(--md) cubic-bezier(.65,0,.35,1),color var(--md) cubic-bezier(.65,0,.35,1) !important}
+  transition:left var(--md) cubic-bezier(.65,0,.35,1),top var(--md) cubic-bezier(.65,0,.35,1),font-size var(--md) cubic-bezier(.65,0,.35,1),letter-spacing var(--md) cubic-bezier(.65,0,.35,1),color var(--md) cubic-bezier(.65,0,.35,1),opacity .12s ease !important}
+.popwrap .row.l-ev .stub.cal.evmv{clip-path:inset(0)}.popwrap .row.l-ev .stub.cal.evmv .hd{opacity:0 !important}
 .popwrap .row.l-ev .stub.cal.evmv > em{position:static !important;display:contents !important}.popwrap .row.l-ev .stub.cal.evmv .mo{left:0 !important;right:auto !important;top:0 !important;width:100% !important;height:var(--mh) !important;color:#fff !important;transition:height var(--md) cubic-bezier(.65,0,.35,1) !important;z-index:1}
 .popwrap .row.l-ev .stub.cal.evmv .mo .mt{position:absolute;white-space:nowrap;line-height:1;transition:left var(--md) cubic-bezier(.65,0,.35,1),top var(--md) cubic-bezier(.65,0,.35,1),font-size var(--md) cubic-bezier(.65,0,.35,1),letter-spacing var(--md) cubic-bezier(.65,0,.35,1)}
 .popwrap .row.l-ev .stub.cal.evmv .ex{display:inline-block;vertical-align:top;max-width:0;overflow:hidden;white-space:nowrap;transition:max-width var(--md) cubic-bezier(.65,0,.35,1)}
@@ -594,7 +682,7 @@ html.pub .mast > #date{font-size:calc(var(--u)*2.4) !important}html.pub.one .mas
 .qb svg{position:static !important;flex:none;left:auto !important;top:auto !important}
 #track .copy .mason > *:has(.qb[data-u]),#track .copy > .arch{cursor:pointer}
 /* Phone: one column */
-html.one .mason{column-count:1}
+html.one .mason{column-count:auto;columns:auto}
 html.one .mason .tiles{grid-template-columns:minmax(0,1fr)}
 html.one .arch ol{column-count:1}
 html.one .arch .ah{flex-wrap:wrap}
@@ -1275,12 +1363,13 @@ html body #view.view > #track{margin-top:2px}   /* the feed starts 2px under the
 html,body{background:var(--paper) !important}
 .roll3d{position:absolute;left:0;right:0;top:calc(var(--u)*10 + 6px);height:calc(var(--u)*4 + 3px);-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 3px);mask-image:linear-gradient(to bottom,transparent 0,#000 3px);overflow:hidden;pointer-events:none;z-index:5}
 .roll3d .drum{position:absolute;top:0;bottom:0}
+.roll3d{contain:strict}.roll3d .drum{contain:layout style}
 html:not(.tvm) .roll3d{background:var(--paper)}
 /* the drum's faces are drawn by the graphics chip and can slip past the band's own edge; clip it hard, and let the story fade in over its top 2px so nothing creeps up into the search bar */
 html.pub:not(.tvm) .roll3d{clip-path:inset(0)}   /* the flat board slides under the roll-off band: hide it there, so its lines never show through the gaps between curled stories */
 .roll3d .slc{position:absolute;left:0;right:0;bottom:0;overflow:hidden;transform-origin:50% 0}
 .roll3d .slc{contain:strict}
-.rbx{position:absolute;left:0;top:0;height:0;z-index:5;pointer-events:none;display:none;overflow:hidden}
+.rbx{position:absolute;left:0;top:0;height:0;z-index:5;pointer-events:none;display:none;overflow:hidden;contain:strict}
 .roll3d .sin{contain:layout style}
 .roll3d .sin,.roll3d .sin .copy,.roll3d .sin .mason{padding:0 !important;margin:0 !important;border:0 !important;columns:auto !important;column-count:auto !important}
 .roll3d .sin{position:absolute;left:0;right:0;top:0;height:0;transform-origin:0 0;will-change:auto !important}
@@ -3742,7 +3831,7 @@ const tagHtml = (type, st) => `<b>${esc(type)}</b><i>${esc(STW[st] || st)}</i>`;
 function rows(list, color, pre, type, lay) {
   return (list || []).map((i, ix) => {
     const x = `${i.when ? `<span class="meta">${esc(i.when)}</span>` : ''}${agePill(i)}`;
-    return `<div class="row ${lay || ''}" style="--c:${STC[statusOf(i)]}">${lay === 'l-ev' ? sparcBox(i.pillar, 'C') : ''}${lay === 'l-ev' && i.when ? calStub(i.when, data && data.generated_at) : ''}<div class="rh"><div class="tt">${esc(i.title)}</div></div>${imgBlock(i.image)}<div class="rb">${esc(i.summary)}</div>${refBlock(i.refs, sid(pre, i), x, true, tagHtml(type === 'Event' ? 'Event' : kindOf(i, 'Update'), statusOf(i)), i.doc)}</div>`;
+    return `<div class="row ${lay || ''}" style="--c:${STC[statusOf(i)]}">${lay === 'l-ev' ? sparcBox(i.pillar, 'C') + (i.when ? evcBox(i.when, data && data.generated_at) : '') : ''}${lay === 'l-ev' && i.when ? calStub(i.when, data && data.generated_at) : ''}<div class="rh"><div class="tt">${esc(i.title)}</div></div>${imgBlock(i.image)}<div class="rb">${esc(i.summary)}</div>${refBlock(i.refs, sid(pre, i), x, true, tagHtml(type === 'Event' ? 'Event' : kindOf(i, 'Update'), statusOf(i)), i.doc)}</div>`;
   }).join('');
 }
 
@@ -3790,10 +3879,64 @@ function calStub(w, genAt) {
   if (mi < base.getUTCMonth() - 2) yr++;
   const wd = (w.match(/\b(Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*/i) || [])[1] || new Date(Date.UTC(yr, mi, day)).toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' });
   const tm = (() => { const q = w.match(/\b(\d{1,2}(?::\d\d)?)(?:\s*(?:to|-)\s*\d{1,2}(?::\d\d)?)?\s*(am|pm)\b/i); return q ? [q[1] + ' ' + q[2].toUpperCase()] : null; })();
-  const rng = w.match(/(?:to|through|-)\s+((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})/i);
+  const rng = w.match(/(?:to|through|-)\s+(?:(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)[a-z]*\.?,?\s+)?((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+\d{1,2})/i);
   const mo = m[1].slice(0, 3), sub = rng ? 'to ' + rng[1].replace(/^(\w{3})\w*\.?/, '$1') : (tm ? tm[0].toUpperCase() : '');
   return `<div class="stub cal"><i>${esc(wd.slice(0, 3))}</i><b>${day}</b><em><span class="mo">${esc(mo)}</span>${sub ? `<span class="tm${rng ? ' rg' : ''}">${esc(sub)}</span>` : ''}</em></div>`;
 }
+
+// Event countdown: when an event starts and ends, from its own date line, in San Antonio time
+const EVC_ST = { far: ['#0D0F12', 'Time', 'Left'], day: ['#B8731A', 'Coming', 'Soon'], hours: ['#C2372B', 'Starts', 'Soon'], now: ['#2E7D45', 'Happening', 'Now'], done: ['#8A8A8A', 'Event', 'Ended'] };
+function evcChi(y, mo, d, h, mi) { const g = Date.UTC(y, mo, d, h, mi);
+  const p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hourCycle: 'h23', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric' }).formatToParts(g).forEach(x => p[x.type] = +x.value || 0);
+  const asIf = Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute); return g + (g - asIf); }
+function evcWin(w, genAt) {
+  w = String(w || ''); const M = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+  const re = /\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?\s+(\d{1,2})\b/ig, ds = [...w.matchAll(re)];
+  if (!ds.length) return null;
+  const base = genAt ? new Date(genAt) : new Date(), yr0 = base.getUTCFullYear();
+  const yr = mi => mi < base.getUTCMonth() - 2 ? yr0 + 1 : yr0;
+  const mi = M.indexOf(ds[0][1].toLowerCase()), d = +ds[0][2];
+  const tq = w.match(/\b(\d{1,2})(?::(\d\d))?\s*(am|pm)?\s*(?:to|-)\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)\b/i), t1 = w.match(/,\s*(\d{1,2})(?::(\d\d))?\s*(am|pm)\b/i);
+  const h24 = (h, ap) => (+h % 12) + (/pm/i.test(ap) ? 12 : 0);
+  let s, e;
+  if (tq && w.indexOf(tq[0]) > ds[0].index) { s = evcChi(yr(mi), mi, d, h24(tq[1], tq[3] || tq[6]), +(tq[2] || 0)); e = evcChi(yr(mi), mi, d, h24(tq[4], tq[6]), +(tq[5] || 0)); if (e <= s) e += 864e5; }
+  else if (t1) { s = evcChi(yr(mi), mi, d, h24(t1[1], t1[3]), +(t1[2] || 0)); e = s + 3 * 36e5; }
+  else s = evcChi(yr(mi), mi, d, 0, 0);
+  if (!e) { const r2 = ds[1], dd = w.match(/\bto\s+(\d{1,2})\b(?!\s*(?::|am|pm))/i);
+    if (r2) { const m2 = M.indexOf(r2[1].toLowerCase()); e = evcChi(yr(m2), m2, +r2[2], 23, 59); }
+    else if (dd) e = evcChi(yr(mi), mi, +dd[1], 23, 59);
+    else e = evcChi(yr(mi), mi, d, 23, 59); }
+  return { s, e };
+}
+function evcState(s, e, now) { const ms = s - now;
+  const st = now >= e ? 'done' : now >= s ? 'now' : ms <= 8 * 36e5 ? 'hours' : ms <= 864e5 ? 'day' : 'far';
+  const left = st === 'far' || st === 'day' || st === 'hours' ? Math.ceil(ms / 6e4) : 0;
+  const dd = Math.min(99, Math.floor(left / 1440)), hh = Math.floor(left % 1440 / 60), mm = left % 60;
+  return { st, dg: [dd, hh, mm].map(n => String(n).padStart(2, '0')).join('') }; }
+// on the board each flap is one plain box; the halves for a flip are only built while it flips, so a full board stays light to scroll
+function evcBox(w, genAt) {
+  const v = evcWin(w, genAt); if (!v) return '';
+  const S = evcState(v.s, v.e, Date.now()), d = S.dg;
+  return `<div class="evc" data-s="${v.s}" data-e="${v.e}" data-st="${S.st}" style="--ec:${EVC_ST[S.st][0]}"><div class="efr">${['Days', 'Hrs', 'Min'].map((l, j) => `<div class="eu"><div class="eds"><b class="ef" data-v="${d[j * 2]}"><span class="efv">${d[j * 2]}</span></b><b class="ef" data-v="${d[j * 2 + 1]}"><span class="efv">${d[j * 2 + 1]}</span></b></div><span class="elb">${l.toUpperCase()}</span></div>`).join('')}</div></div>`;
+}
+// the rig (poles, rod, word cards) is only added to the open card
+function evcRig(x) { if (x.querySelector('.epl')) return; const S = EVC_ST[x.dataset.st] || EVC_ST.far;
+  x.insertAdjacentHTML('afterbegin', '<i class="epl el"></i><i class="epl er"></i><i class="erod"></i>');
+  x.insertAdjacentHTML('beforeend', `<div class="ew ew0"><i></i><span>${S[1].toUpperCase()}</span></div><div class="ew ew1"><i></i><span>${S[2].toUpperCase()}</span></div>`); }
+function evcFlap(f, v, anim) { const cur = f.dataset.v; if (cur === v) return; f.dataset.v = v; clearTimeout(f._t);
+  if (!anim || cur === undefined) { f.innerHTML = `<span class="efv">${v}</span>`; f.classList.remove('ego'); return; }
+  f.innerHTML = `<span class="eht"><span>${v}</span></span><span class="ehb"><span>${cur}</span></span><span class="ehft"><span>${cur}</span></span><span class="ehfb"><span>${v}</span></span>`;
+  f.classList.remove('ego'); void f.offsetWidth; f.classList.add('ego');
+  f._t = setTimeout(() => { f.innerHTML = `<span class="efv">${v}</span>`; f.classList.remove('ego'); }, 340); }
+function evcSet(x, now, anim) {
+  const R = evcState(+x.dataset.s, +x.dataset.e, now);
+  x.querySelectorAll('.ef').forEach((f, i) => evcFlap(f, R.dg[i], anim));
+  if (x.dataset.st !== R.st) { x.dataset.st = R.st; const S = EVC_ST[R.st]; x.style.setProperty('--ec', S[0]); const w = x.querySelectorAll('.ew > span'); if (w.length) { w[0].textContent = S[1].toUpperCase(); w[1].textContent = S[2].toUpperCase(); } }
+}
+function evcAll(anim) { const now = Date.now(), vh = innerHeight;
+  document.querySelectorAll('.evc').forEach(x => { let a = anim && !!x.offsetParent; if (a) { const r = x.getBoundingClientRect(); a = r.bottom > 0 && r.top < vh && r.width > 0; } evcSet(x, now, a); }); }
+let evcMin = -1;
+setInterval(() => { const m = Math.floor(Date.now() / 6e4); if (m !== evcMin) { const first = evcMin < 0; evcMin = m; evcAll(!first); } }, 1000);
 const CMPS = [];
 function sparcBox(p, def) {
   const on = new Set(); (Array.isArray(p) ? p.join(' ') : String(p || '')).split(/[\s,\/&+]+/).filter(Boolean).forEach(t => { const u = t.toUpperCase(); if (t.length === 1 && 'SPARC'.includes(u)) on.add(u); else if (PW[t.toLowerCase()]) on.add(PW[t.toLowerCase()]); });
@@ -4152,11 +4295,13 @@ function rollIndex() {
   RC = []; track.querySelectorAll('.copy > .wsearch, .copy .mason > *, .copy > .arch, .copy > .endcap').forEach(el => { if (!el.offsetParent || el.classList.contains('wsoff')) return; const r = el.getBoundingClientRect(); RC.push({ el, t: r.top - tr.top, b: r.bottom - tr.top, l: r.left - tr.left, w: r.width, h: r.height }); });
   // the slice the search bar ends on (the same rule the scanner uses: the one before the last slice that is still visible),
   // and how far the paper's edge sits from the screen center, so the extra pull there is exactly four and a half pixels
-  RIN = 0; RMS = 1; RCX = null;
+  RIN = 0; RMS = 1; const RCX0 = RCX; RCX = null;
   if (!TVMODE && RR && box) { const ang = i => RPHI * (i + .5) / RN, hgt = i => (2 * RR * Math.sin(RPHI / RN / 2) + .6) * Math.cos(ang(i));
     let i = RN - 1; while (i > 0 && hgt(i) < 1.3) i--; RMS = Math.max(.05, ang(Math.max(0, i - 1)));
     let cl = 1e9; RC.forEach(c => { if (!c.el.classList.contains('wsearch') && c.w > 40) cl = Math.min(cl, c.l); });
     const hw = RW / 2 - (tr.left - box.getBoundingClientRect().left + cl); if (cl < 1e9 && hw > 20) { RIN = 4.5 / hw; const mS = RPHI * Math.max(1, i) / RN; RCX = { HW: hw, Yb: RR * Math.sin(mS), D: hw * (1 - rollSX0(RMS)) + 4.5 }; } }
+  // the pull changed: the search bar measured against the old one no longer meets the paper's edge, so measure it again
+  if (typeof WQ_SEAM !== 'undefined' && WQ_SEAM && (!RCX0 || !RCX || Math.abs(RCX0.HW - RCX.HW) > .3 || Math.abs(RCX0.D - RCX.D) > .3)) { WQ_SEAM = null; document.documentElement.style.removeProperty('--wlov'); requestAnimationFrame(() => { try { wsPlace(); } catch (e) {} }); }
 }
 // the band under the bar is paper too: give it the very same paper and grain as the page behind it, lined up to the pixel,
 // so the texture runs on unbroken instead of turning flat and light in a straight line under the bar
@@ -4177,6 +4322,7 @@ function rollRefresh() {
 }
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => setTimeout(rollRefresh, 50));
 setInterval(rollRefresh, 3000);
+let RCHK = 0;
 function rollSync(o) {
   if (!RR) return;
   const arc = RR * RPHI, keep = new Set(RC.filter(c => c.t < o && c.b > o - arc));
@@ -4194,7 +4340,8 @@ function rollSync(o) {
     RMAP.set(c.el, v);
   });
   // keep every drum on the same pixels as its card, even after something moved the card (an open story, a search, new fonts)
-  if (RMAP.size) { const tr = track.getBoundingClientRect(); RMAP.forEach(v => { const c = v.c, r = c.el.getBoundingClientRect(), t = r.top - tr.top, l = r.left - tr.left;
+  // checked four times a second, not every frame: each check makes the browser finish laying out the page mid-frame
+  const nowC = performance.now(); if (RMAP.size && (nowC - RCHK > 250 || POP)) { RCHK = nowC; const tr = track.getBoundingClientRect(); RMAP.forEach(v => { const c = v.c, r = c.el.getBoundingClientRect(), t = r.top - tr.top, l = r.left - tr.left;
     if (Math.abs(t - c.t) > .3 || Math.abs(l - c.l) > .3 || Math.abs(r.height - c.h) > .3) { c.t = t; c.b = r.bottom - tr.top; c.l = l; c.w = r.width; c.h = r.height;
       v.sl.forEach(x => { x.k.style.left = c.l + 'px'; x.k.style.top = c.t + 'px'; x.k.style.width = c.w + 'px'; x.k.style.height = c.h + 'px'; rollMkSz(x, c); }); } }); }
   // each slice shows the stretch of paper that sits on its part of the drum
@@ -4202,9 +4349,13 @@ function rollSync(o) {
   RMAP.forEach(v => v.sl.forEach(x => { const v = x.sy * -(o - RR * x.a1) + x.d, t = (Math.round(v * x.cm * DPR * 8) / (x.cm * DPR * 8)).toFixed(4); if (x.tt !== t) { x.tt = t; x.inn.style.transform = `translateY(${t}px) scaleY(${x.sy.toFixed(5)})`; } }));   // moved by a transform, not top: a transform keeps the fraction of a pixel, so the text glides with the board instead of hopping a whole pixel at a time   // on the screen's own pixels as seen on this face (its squash included), so text glides with the board instead of hopping whole pixels
   // the drum squashes the paper, which thins a story's bottom edge to a hairline. Draw that same edge at full stroke where it
   // really is on the drum, one piece across every face, growing to the bar's stroke as it nears the bar
-  if (!TVMODE) { const box = document.getElementById('roll3d'), bxr = box.getBoundingClientRect(), pr = box.parentElement.getBoundingClientRect(), cl = { t: bxr.top - pr.top, b: bxr.bottom - pr.top };
+  // measured only when some story's bottom edge is actually near the drum: every measurement here forces the page to be laid out mid-frame
+  if (!TVMODE) { const box = document.getElementById('roll3d'); let bxr, pr, cl; const meas = () => { if (bxr) return; bxr = box.getBoundingClientRect(); pr = box.parentElement.getBoundingClientRect(); cl = { t: bxr.top - pr.top, b: bxr.bottom - pr.top }; };
     RMAP.forEach(v => { const c = v.c; if (!v.rb) { v.rb = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); v.rb.setAttribute('class', 'rbx'); v.rr = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); v.rb.appendChild(v.rr); v.rf = document.createElementNS('http://www.w3.org/2000/svg', 'rect'); v.rb.appendChild(v.rf); box.parentElement.insertBefore(v.rb, box.nextSibling);   // beside the roll-off, above every drum, drawn as a vector so its thickness can grow by fractions of a pixel
         const bs = getComputedStyle(c.el); v.bw = parseFloat(bs.borderBottomWidth) || 0; v.bc = bs.borderBottomColor; v.rr.setAttribute('fill', v.bc); }
+      // its bottom edge is still well down on the flat board: nothing to draw, nothing to measure
+      { const g = c.el.__wq; if (!v.lock && !(g && g.done) && c.b - v.bw > o + U * 4 + 24) { v.cur = null; c.el.__edgeLock = false; if (g) g.rbx = 0; if (v.rb.style.display !== 'none') v.rb.style.display = 'none'; return; } }
+      meas();
       // while the story's own bottom edge is still showing on the flat board under the roll-off, that is the line: draw nothing
       const vt = bxr.bottom, flat = c.el.getBoundingClientRect().bottom - v.bw >= vt + 1.5;   // the flat board's line is only seen once all of it is below the band   // the roll-off band covers the top of the flat board
       let on = false; if (v.bw > 0 && !flat) for (let n = 0; n < v.sl.length; n++) { const x = v.sl[n], a1 = x.a1, a0 = a1 - RPHI / RN, arc = RR * (a1 - a0), t0 = o - RR * a1, q = (c.b - t0) / arc;
@@ -4306,7 +4457,7 @@ function wiNote(html) { const n = document.createElement('div'); n.className = '
   n.querySelectorAll('.k,p').forEach(el => { el.innerHTML = el.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' '); });
   n.words = [...n.querySelectorAll('.w')]; document.body.appendChild(n); return n; }
 function wiFirstTop() { const f = wqFeed().sort((a, b) => a.t - b.t)[0]; return f ? f.el.getBoundingClientRect().top + off : 0; }
-function wiWordsAt(n) { const r0 = n.getBoundingClientRect(); n.words.forEach(w => { const r = w.getBoundingClientRect(); w._b = r.bottom; w._x = (r.left + r.width / 2 - r0.left) / Math.max(1, r0.width); }); }
+function wiWordsAt(n) { { const gb = n.querySelector('.wi-go'); if (gb) gb._gb = null; } const r0 = n.getBoundingClientRect(); n.words.forEach(w => { const r = w.getBoundingClientRect(); w._b = r.bottom; w._x = (r.left + r.width / 2 - r0.left) / Math.max(1, r0.width); }); }
 function wiGeo() {
   const { mast, ctr } = wiEls(); ctr.style.translate = ''; ctr.style.scale = '';
   const r = ctr.getBoundingClientRect(), m = mast.getBoundingClientRect(), st = document.getElementById('stage').getBoundingClientRect();
@@ -4406,7 +4557,7 @@ function wiEat(n, sy) {
   const v = WI.EV.v, lead = U * 1.2 + Math.min(Math.max(0, v) * .05, U * 5);
   n.classList.toggle('fast', v > U * 40);
   n.words.forEach(w => { if (w.classList.contains('on')) w.classList.toggle('gone', sy < w._b + lead); });
-  const b = n.querySelector('.wi-go'); if (b) { const g = sy < b.getBoundingClientRect().bottom + lead; b.classList.toggle('gone', g); b.tabIndex = g ? -1 : 0; }
+  const b = n.querySelector('.wi-go'); if (b) { if (b._gb == null) b._gb = b.getBoundingClientRect().bottom; const g = sy < b._gb + lead; b.classList.toggle('gone', g); b.tabIndex = g ? -1 : 0; }
 }
 function wiEatNow(ts) {
   if (!WI.B) return;
@@ -4435,7 +4586,13 @@ function wiPost(ts) {
   wiFrame(); wiEatNow(ts);
 }
 // a data refresh redraws the board and sends it to the top; while the intro plays or the waiting note shows, keep it where it was
+// every card is drawn in full once, so the browser knows its real size; only then may it skip the ones far off screen
+let CV_T = 0;
+function cvArm() { document.documentElement.classList.remove('cvon'); clearTimeout(CV_T);
+  CV_T = setTimeout(() => requestAnimationFrame(() => requestAnimationFrame(() => document.documentElement.classList.add('cvon'))), 1200); }
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(cvArm);
 function wiAfterRender(o, rt) {
+  cvArm();
   requestAnimationFrame(colReapply);
   if (window.WI_RS != null && !WI_ACTIVE && !POP && !TVMODE) { let mx = 1e9; try { mx = wsMaxOff(); } catch (e) {} off = Math.max(0, Math.min(mx, window.WI_RS)); setOff(off);
     if (!window.WI_RST) window.WI_RST = setTimeout(() => { window.WI_RS = null; }, 8000); }   // held a few seconds, so the live data's redraw right after load keeps the place too
@@ -4521,14 +4678,14 @@ function tick(ts) {
 
 function clock() {
   const n = new Date();
-  document.getElementById('time').textContent = n.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' });
-  document.getElementById('dow').textContent = n.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long' });
-  document.getElementById('md').textContent = n.toLocaleDateString('en-US', { timeZone: TZ, month: 'long', day: 'numeric' });
-  fitDate();
+  // only touch the header when the minute or the day changes: rewriting it every second laid the page out again every second
+  const T = [n.toLocaleTimeString('en-US', { timeZone: TZ, hour: 'numeric', minute: '2-digit' }), n.toLocaleDateString('en-US', { timeZone: TZ, weekday: 'long' }), n.toLocaleDateString('en-US', { timeZone: TZ, month: 'long', day: 'numeric' })];
+  let ch = false; ['time', 'dow', 'md'].forEach((id, i) => { const e = document.getElementById(id); if (e && e.textContent !== T[i]) { e.textContent = T[i]; ch = true; } });
+  if (ch) fitDate();
 }
 
 // New versions reach phones without a hard refresh: when version.txt changes, reload once the reader is not inside a story
-const BUILD = '202611272114';
+const BUILD = '202611282041';
 function verCheck() { if (/__BUILD/.test(BUILD)) return; fetch('version.txt?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.text() : '').then(v => { v = (v || '').trim(); if (v && v !== BUILD && !POP && !document.querySelector('.wkey') && !WSOPEN) location.reload(); }).catch(() => {}); }
 setTimeout(verCheck, 4000); setInterval(verCheck, 5 * 60000); document.addEventListener('visibilitychange', () => { if (!document.hidden) verCheck(); });
 // Story numbers: each story's #day-order, given the first time it reached the board (numbers.json, kept by tools/story_numbers.py)
@@ -4637,7 +4794,7 @@ function openStory(card, id, instant) {
   const c = card, cr0 = c.getBoundingClientRect();
   const wrap = document.createElement('div'); wrap.className = 'popwrap glide';
   let host = wrap; [c.closest('.copy'), c.parentElement].forEach(a => { if (!a || a === c) return; const x = a.cloneNode(false); x.removeAttribute('id'); x.style.cssText = 'column-count:1;margin:0;padding:0;transform:none;position:static;height:auto'; host.appendChild(x); host = x; });
-  const clone = c.cloneNode(true); clone.style.margin = '0'; clone.style.width = '100%'; clone.style.breakInside = 'avoid'; host.appendChild(clone);
+  const clone = c.cloneNode(true); clone.style.margin = '0'; clone.style.width = '100%'; clone.style.breakInside = 'avoid'; clone.style.translate = ''; clone.style.transform = ''; host.appendChild(clone);
   const refs = storyRefs(id), src = document.createElement('div'); src.className = 'popsrc';
   src.innerHTML = `<div class="psi"><div class="ph">Sources<em>${refs.length}</em></div>` + (refs.length ? refs.map((r, i) => `<a class="ps" href="${esc(r.url || '#')}" target="_blank" rel="noopener"><span class="n">${i + 1}</span><span class="b"><b>${esc(r.n || '')}</b><i>${esc(r.t || r.n || '')}</i><small>${esc([r.d, r.k].filter(Boolean).join(' / '))}</small></span></a>`).join('') : '<p class="ps0">No source links for this item.</p>') + '</div>';
   // A compare block opens into the full comparison: Claudia's overview first, then every outlet's own headline and description
@@ -4676,6 +4833,7 @@ function openStory(card, id, instant) {
   { const sn = c.dataset.sn, rf = clone.querySelector('.refs'); if (sn && rf) { const done = !!c.__wqe, mk = document.createElement('span');
       mk.className = 'wqp' + (done ? ' on' : ''); mk.setAttribute('title', done ? 'Scanned: board number and story number' : 'Story number (not scanned yet)');
       mk.innerHTML = (done && c.dataset.no ? `<b class="bn">${c.dataset.no}</b>` : '') + `<b class="sn">${sn}</b>`;
+      mk.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); snOpen(c, wrap, clone); });
       clone.__wqp = mk; const hd = rf.querySelector('.sxb > .sxh'); if (hd) hd.appendChild(mk); } }   // in the SOURCES header row (built when the sources open), which already leaves room for the eye
   Object.assign(wrap.style, { left: cr0.left + 'px', top: (cr0.top - pad) + 'px', width: cr0.width + 'px', paddingTop: pad + 'px', paddingRight: '0px', paddingBottom: TABH + 'px', boxSizing: 'border-box' });
   stage.appendChild(wrap); POP.wrap = wrap; POP.card = c; c.style.visibility = 'hidden';
@@ -4686,7 +4844,7 @@ function openStory(card, id, instant) {
     else { eye._open = false; setTimeout(() => { eye._hv = 0; eyeOpen(eye, true); }, instant ? 0 : 80); } }
   // The board stays still. The lifted story glides to the middle of the open space below the search bar, sized for
   // how tall it will be once its sources are open, so it lands centered and never runs off the bottom.
-  const vt = view.getBoundingClientRect(), lim0 = Math.max(vt.top, u * 2) + u * .8, lim1 = innerHeight - u * (document.documentElement.classList.contains('one') ? 24 : 9);
+  const vt = view.getBoundingClientRect(), lim0 = Math.max(vt.top, u * 2) + u * .8, lim1 = innerHeight - u * (document.documentElement.classList.contains('one') && matchMedia('(pointer: coarse)').matches ? 24 : 9);
   const srx = REG ? srcExpand(clone, id) : null;
   clone.classList.add('pbig', 'pnow'); const grow0 = clone.offsetHeight - cr0.height; clone.classList.remove('pbig'); clone.offsetHeight; clone.classList.remove('pnow');
   const ch = cr0.height + Math.max(0, grow0) + TABH; let tot = ch + (srx ? srx.extra : (src.firstElementChild ? src.firstElementChild.scrollHeight + 2 : 0));
@@ -4705,7 +4863,9 @@ function openStory(card, id, instant) {
   const done = () => {
     if (!POP || POP.wrap !== wrap) return;
     wrap.classList.remove('glide');
-    wrap.style.maxHeight = (lim1 - ctop + pad + inT) + 'px';
+    // never cut the story off: if it came out taller than planned it may use the room down to the window's edge, and past that it scrolls
+    { const need = wrap.scrollHeight, cap = innerHeight - (ctop - pad - inT) - u; wrap.style.maxHeight = Math.max(lim1 - ctop + pad + inT, Math.min(cap, need)) + 'px';
+      if (need > cap + 1) { wrap.style.overflowY = 'auto'; wrap.style.overscrollBehavior = 'contain'; } }
     // Share and close sit as a tab on the story's top right corner, as wide as its SPARC tag
     const close = document.createElement('div'); close.className = 'ptab' + (instant ? ' on' : '');
     close.innerHTML = '<button class="px-x"><b>Back to Wire</b></button><i></i><button class="px-s"><b>Share</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.5 2.5L10 14M21.5 2.5L14.5 21.5L10 14L2.5 9.5Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="miter" stroke-linecap="square"/></svg><span></span></button>';
@@ -4813,13 +4973,15 @@ if (!TVMODE) {
       const [p, ms] = plan.shift(); if (p) { tx = p[0]; ty = p[1]; } else { tx = ty = NaN; } next = now + ms; document.querySelectorAll('.qb').forEach(q => { if (Math.random() < .4) q._sd = -(q._sd || 1); }); };
     const loop = now => {
       requestAnimationFrame(loop);
-      if (document.hidden || now - lastF < 30) return; lastF = now;
+      if (document.hidden || now - lastF < (document.documentElement.classList.contains('one') ? 66 : 30)) return; lastF = now;
+      // while the reader is moving the board the eyes hold still: each change to an eye lays the whole board out again
+      if (dragY !== null || Math.abs(vel) > .5 || performance.now() - lastIn < 450) return;
       if (performance.now() - (window.__mT || -1e9) < 3000) { plan = []; next = 0; return; }
       if (POP !== wasPop) { wasPop = POP; plan = []; tx = ty = NaN; next = now + 3000; }   // a newly opened story looks straight ahead for 3 seconds first
       if (finger) { tx = finger[0]; ty = finger[1]; } else if (now > fingerTill && now > next) pick(now);
-      document.querySelectorAll(POP ? '.popwrap .qb' : '#track > .copy .qb').forEach(q => {
-        if (!q._open) { q._px = q._py = 0; return; }
-        const r = q.getBoundingClientRect(); if (!r.width || r.bottom < 0 || r.top > H()) return;
+      // read every eye's place first, then redraw them all: one layout for the frame, not one per eye
+      const QS = [...document.querySelectorAll(POP ? '.popwrap .qb' : '#track > .copy .qb')].filter(q => { if (!q._open) { q._px = q._py = 0; return false; } return true; }).map(q => [q, q.getBoundingClientRect()]);
+      QS.forEach(([q, r]) => { if (!r.width || r.bottom < 0 || r.top > H()) return;
         const svg = q.querySelector('svg.eye'), lid = svg && svg.querySelector('.lid'); if (!lid || svg.querySelector('animate')) return;
         const cx = r.left + r.width / 2, cy = r.top + r.height / 2, d = Math.hypot(tx - cx, ty - cy), ok = d === d && d > 1, amp = finger ? 1 : .6, m = ok ? Math.min(1, d / (r.width * 1.6)) * amp : 0;
         if (q._sp === undefined) { q._sp = Math.random() * 6.28; q._sd = Math.random() < .5 ? 1 : -1; } const sw = finger ? 0 : Math.sin(now / 1300 + q._sp) * .2;
@@ -5096,8 +5258,15 @@ const EV_WD = { MON: 'Monday', TUE: 'Tuesday', WED: 'Wednesday', THU: 'Thursday'
 function eventTab(clone, stage) {
   const stub = clone.querySelector('.stub.cal'); if (!stub) return null;
   const sp = (e, k, v) => e.style.setProperty(k, v, 'important'), sty = (e, f) => { sp(e, 'font-size', f.fs); sp(e, 'letter-spacing', f.ls); sp(e, 'color', f.c); sp(e, 'font-weight', f.fw); }, pos = (e, x, y) => { sp(e, 'left', x); sp(e, 'top', y); };
+  // a date with no time or end date still gets the full title: its time column reads All day
+  if (!stub.querySelector('.tm')) { const em = stub.querySelector('em'); if (em) { const x = document.createElement('span'); x.className = 'tm'; x.textContent = 'All day'; em.appendChild(x); } }
   const moE = stub.querySelector('.mo'), wdE = stub.querySelector('i'), dyE = stub.querySelector('b'), tmE = stub.querySelector('.tm');
   if (!moE || !wdE || !dyE || !tmE) return null;
+  // a running date reads as a dash and numbers so the title stays short: ending the same month, – 29; a later month, – 1/11
+  { const t = tmE.textContent.trim(), MO = ['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+    const m = t.match(/^(?:to|through)\s+(?:([A-Za-z]{3})\w*\.?\s+)?(\d{1,2})$/i);
+    if (m) { const em = m[1] ? MO.indexOf(m[1].toLowerCase()) : -1, sm = MO.indexOf(moE.textContent.trim().slice(0, 3).toLowerCase());
+      tmE.textContent = '\u2013 ' + (em < 0 || em === sm ? m[2] : (em + 1) + '/' + m[2]); } }
   const mo0 = moE.textContent.trim(), wd0 = wdE.textContent.trim(), day = dyE.textContent.trim(), tm = tmE.textContent.trim();
   const full = (m, v) => { const f = m[v.slice(0, 3).toUpperCase()] || v; return f.toLowerCase().startsWith(v.toLowerCase()) ? f : v; };
   const mo = full(EV_MO, mo0), wd = full(EV_WD, wd0);
@@ -5118,7 +5287,10 @@ function eventTab(clone, stage) {
   g.style.width = 'max-content';
   const need = Math.max(g.querySelector('.eb').scrollWidth, g.querySelector('.el').scrollWidth) + 2 * cbl;
   g.style.width = '';
-  const CW = clone.getBoundingClientRect().width, jw = Math.min(CW, Math.max(Math.round(CW * .74), Math.ceil(need)));
+  // with a countdown, the title stops short of its word cards, so the two never meet
+  const ec0 = clone.querySelector('.evc'); let room = 1e9;
+  if (ec0) { evcRig(ec0); const ww = Math.max(...[...ec0.querySelectorAll('.ew')].map(x => x.offsetWidth), 0); room = clone.getBoundingClientRect().width - (U * (1.328 + 1.173 + 1.2) + ww); }
+  const CW = clone.getBoundingClientRect().width, jw = Math.min(CW, Math.max(Math.ceil(need), Math.min(Math.round(CW * .74), Math.floor(room))));
   g.style.setProperty('--jw', jw + 'px');
   const PR = () => { const r = clone.getBoundingClientRect(); return { x: r.left + cbl, y: r.top + parseFloat(cs.borderTopWidth) }; };
   const o = PR(), gl = -cbl;          // the title's left, in the card's inner coordinates
@@ -5137,7 +5309,7 @@ function eventTab(clone, stage) {
   const addEx = (e, v, f) => { if (f.length > v.length) { const x = document.createElement('span'); x.className = 'ex'; x.innerHTML = `<span style="display:inline-block;white-space:nowrap">${esc(f.slice(v.length))}</span>`; e.appendChild(x); return x; } return null; };
   const ex1 = addEx(mt, mo0, mo), ex2 = addEx(wdE, wd0, wd);
   const F1s = {}; ['mt', 'wd', 'dy', 'tm'].forEach(k => { F1s[k] = { fs: F1[k].fontSize, ls: F1[k].letterSpacing, c: F1[k].color, fw: F1[k].fontWeight }; });
-  const ph = document.createElement('div'); ph.style.cssText = `position:fixed;visibility:hidden;pointer-events:none;height:${H}px;width:1px`; stage.appendChild(ph);
+  const ph = document.createElement('div'); ph.style.cssText = `position:fixed;visibility:hidden;pointer-events:none;height:${clone.querySelector('.evc') ? Math.max(H, Math.round(U * 23.6)) : H}px;width:1px`; stage.appendChild(ph);
   const el = { mt, wd: wdE, dy: dyE, tm: tmE }, K = ['mt', 'wd', 'dy', 'tm'];
   const box = (st) => { sp(stub, 'left', st.x + 'px'); sp(stub, 'top', st.y + 'px'); sp(stub, 'width', st.w + 'px'); sp(stub, 'height', st.h + 'px'); stub.style.setProperty('--mbl', st.bl + 'px'); stub.style.setProperty('--mh', st.mh + 'px'); };
   let fz, S0, S0c, HOME, RISE0;
@@ -5147,12 +5319,13 @@ function eventTab(clone, stage) {
     const L = {}; K.forEach(k => { const r = tw(el[k]); L[k] = [(tgt[k].x - (r.left - ox)).toFixed(2) + 'px', (tgt[k].y - (r.top - oy)).toFixed(2) + 'px']; });
     return L; };
   // move to a state: work out every word's spot there (no transitions), restore what is on screen, then let everything travel together
-  const go = (st, i, tgt, full) => {
+  const go = (st, i, tgt, full, jump, keep) => {
+    jump = jump || [];
     const cur = {}; K.forEach(k => cur[k] = [el[k].style.left, el[k].style.top]);
     const curFull = stub.classList.contains('full'), curBox = { x: parseFloat(stub.style.left), y: parseFloat(stub.style.top), w: parseFloat(stub.style.width), h: parseFloat(stub.style.height), bl: parseFloat(stub.style.getPropertyValue('--mbl')) || 0, mh: parseFloat(stub.style.getPropertyValue('--mh')) };
     const curI = stub._i || 0;
     stub.classList.add('now'); stub.classList.toggle('full', full); box(st); const L = spots(i, tgt, st.bl);
-    K.forEach(k => { sty(el[k], fz[k][curI]); pos(el[k], cur[k][0], cur[k][1]); }); stub.classList.toggle('full', curFull); box(curBox);
+    K.forEach(k => { if (jump.includes(k)) { sty(el[k], fz[k][i]); pos(el[k], L[k][0], L[k][1]); if (!keep) el[k].classList.remove('hd'); } else { sty(el[k], fz[k][curI]); pos(el[k], cur[k][0], cur[k][1]); } }); stub.classList.toggle('full', curFull); box(curBox);
     stub.offsetHeight; stub.classList.remove('now');
     stub.classList.toggle('full', full); box(st); K.forEach(k => { sty(el[k], fz[k][i]); pos(el[k], L[k][0], L[k][1]); }); stub._i = i; };
   const lift = () => {          // take the stub out of the grid exactly where it sits now, every piece in place
@@ -5178,14 +5351,34 @@ function eventTab(clone, stage) {
     stub.offsetHeight; stub.classList.remove('now'); };
   const YT = -H - Math.max(0, (parseFloat(cs.borderTopWidth) || 0) - cbl), WIDE = { x: gl, y: YT, w: jw, h: H, bl: cbl, mh: barH }, UPB = { x: -cbl, y: YT, w: cw, h: H, bl: cbl, mh: barH };
   const MD = 300, RD = 240, XD = 470;
+  // the rise: the date box goes straight up on the left, as narrow as the board's stub, month band and day only
+  let RISE, TR;
+  const riseT = () => { RISE = { x: -cbl, y: YT, w: HOME.w + cbl, h: H, bl: cbl, mh: barH };
+    const iw = HOME.w - brw, mw = {}; stub.classList.add('now'); K.forEach(k => { sty(el[k], fz[k][1]); mw[k] = tw(el[k]).width; }); K.forEach(k => sty(el[k], fz[k][stub._i || 0])); stub.offsetHeight; stub.classList.remove('now');
+    const dyx = Math.max(0, (iw - mw.dy) / 2);
+    TR = { mt: { x: Math.max(0, (iw - mw.mt) / 2), y: T1.mt.y }, dy: { x: dyx, y: T1.dy.y }, wd: { x: dyx, y: T1.dy.y }, tm: { x: dyx, y: T1.dy.y } }; };
+  // the event labels in the band only show where the black box already is
+  const gclip = (open, ms) => { const rx = Math.max(0, jw - (RISE.x + RISE.w - gl));
+    g.style.setProperty('transition', 'none', 'important'); g.style.setProperty('clip-path', `inset(0 ${open ? rx : 0}px 0 0)`, 'important'); g.offsetHeight;
+    g.style.setProperty('transition', `clip-path ${ms}ms cubic-bezier(.65,0,.35,1)`, 'important'); g.style.setProperty('clip-path', `inset(0 ${open ? 0 : rx}px 0 0)`, 'important'); };
+  const ec = clone.querySelector('.evc');
+  if (ec) { evcRig(ec); clone.classList.add('evc0'); }
   let q = [], dead = false, started = false; const at = (ms, f) => q.push(setTimeout(f, ms));
   const wait = () => { if (dead) return; const w = clone.closest('.popwrap');
     if (w && w.classList.contains('srcs') && !w.classList.contains('glide')) { started = true;
-      lift(); clone.classList.add('evx0');
-      stub.style.setProperty('--md', RD + 'ms'); requestAnimationFrame(() => go(UPB, 1, T1, false));   // a short glide straight up, settling into the date box
-      // then one continuous move: it opens to the right into the full title while its pieces settle and the names spell out
-      at(RD + 30, () => { stub.style.setProperty('--md', XD + 'ms'); go(WIDE, 1, T1, true); clone.classList.add('evx', 'evln'); g.classList.add('bar', 'spell'); });
-      at(RD + 30 + XD, () => g.classList.add('ev')); return; }
+      lift(); riseT(); clone.classList.add('evx0');
+      el.wd.classList.add('hd'); el.tm.classList.add('hd');
+      stub.style.setProperty('--md', RD + 'ms'); requestAnimationFrame(() => go(RISE, 1, TR, false));
+      // once it is clear of the text it opens to the right: the names spell out and the weekday and time are uncovered as it opens
+      at(RD + 30, () => { stub.style.setProperty('--md', XD + 'ms'); go(WIDE, 1, T1, true, ['wd', 'tm']); clone.classList.add('evx', 'evln'); g.classList.add('bar', 'spell'); gclip(true, XD); });
+      at(RD + 30 + XD, () => g.classList.add('ev'));
+      // the countdown rises at the same time: its flaps climb and grow, and once they clear the card's top line the poles draw up to hold them
+      if (ec) { clone.classList.add('evcm');
+        at(RD + 30, () => { const R = clone.getBoundingClientRect(), lx = R.width - U * (1.328 + 24); ec.classList.toggle('ovl', lx < jw); evcSet(ec, Date.now(), false); clone.classList.add('evcx', 'evcf'); });
+        at(RD + 30 + 190, () => clone.classList.add('evcp'));
+        at(RD + 30 + 430, () => clone.classList.add('evcr'));
+        at(RD + 30 + XD + 80, () => clone.classList.add('evcw')); }
+      return; }
     requestAnimationFrame(wait); };
   setTimeout(wait, 200);
   const T = { el: ph, inside: true, first: true, gone: 0, back() {
@@ -5193,9 +5386,15 @@ function eventTab(clone, stage) {
     const fin = () => { T.gone = 1; g.remove(); ph.remove(); clone.classList.remove('evx0', 'evs'); };
     if (!started) { fin(); return 0; }
     let t = 0;
-    if (g.classList.contains('ev')) { g.classList.remove('ev'); t += 110; }
-    at(t, () => { g.classList.remove('bar', 'spell'); stub.style.setProperty('--md', XD + 'ms'); go(UPB, 1, T1, false); clone.classList.remove('evx', 'evln'); }); t += XD + 20;
-    at(t, () => { stub.style.setProperty('--md', RD + 'ms'); go(HOME, 0, S0, false); clone.classList.remove('evx0'); }); t += RD + 20;
+    if (clone.classList.contains('evcw')) { clone.classList.remove('evcw'); t += 150; }
+    if (clone.classList.contains('evcp')) { at(t, () => clone.classList.remove('evcr', 'evcp')); t += 260; }
+    // the title closes back to the narrow date box while the flaps drop back into the card corner
+    at(t, () => { g.classList.remove('ev'); g.classList.remove('bar', 'spell'); gclip(false, XD); clone.classList.remove('evcx', 'evcf');
+      stub.style.setProperty('--md', XD + 'ms'); go(RISE, 1, { mt: TR.mt, dy: TR.dy, wd: T1.wd, tm: T1.tm }, false); clone.classList.remove('evx', 'evln'); }); t += XD + 20;
+    // then down into the card, the weekday and time coming out from under the day
+    at(t, () => { el.wd.classList.add('hd'); el.tm.classList.add('hd'); stub.style.setProperty('--md', '0ms'); go(RISE, 1, TR, false, ['wd', 'tm'], true);
+      requestAnimationFrame(() => { stub.style.setProperty('--md', RD + 'ms'); go(HOME, 0, S0, false); clone.classList.remove('evx0'); }); });
+    at(t + Math.round(RD * .45), () => { el.wd.classList.remove('hd'); el.tm.classList.remove('hd'); }); t += RD + 40;
     at(t, () => clone.classList.remove('evs')); t += 140;
     at(t, fin);
     return t + 30; } };
@@ -5238,7 +5437,8 @@ function storyFit(clone, srx, room) {
   if (H > room) {
     const b = refs.querySelector('.sxb'), d = refs.querySelector('.sxd');
     if (b) { const minB = Math.max(d ? d.offsetHeight + U * 2.4 : 0, U * 16), nb = Math.max(minB, b.offsetHeight - (H - room)); if (nb < b.offsetHeight - 2) { b.style.maxHeight = nb + 'px'; b.classList.add('scr', 'scrbox'); } H = clone.offsetHeight; }
-    if (H > room) {
+    // the description is never squeezed into its own little scroll box: a story that still does not fit scrolls whole (fitLock)
+    if (false && H > room) {
       const first = clone.querySelector(':scope > .tiles') || clone.querySelector('.sum, :scope > .rb'), last = mo || clone.querySelector(':scope > .rb') || first;
       if (first) { const fx = first.getBoundingClientRect(), ds = document.createElement('div'); ds.className = 'ds scrbox'; first.before(ds); let n = first; const stop = last.nextSibling; while (n && n !== stop) { const nx = n.nextSibling; ds.appendChild(n); n = nx; }
         { const nx = first.getBoundingClientRect(); ds.style.marginLeft = (fx.left - nx.left) + 'px'; ds.style.marginRight = ((first.getBoundingClientRect().width - fx.width) ) + 'px'; } ds._h = ds.offsetHeight; ds.style.maxHeight = Math.max(U * 9, ds.offsetHeight - (H - room)) + 'px'; H = clone.offsetHeight; }
@@ -5251,9 +5451,15 @@ function scrEdges(el) { const f = () => { el.classList.toggle('st', el.scrollTop
 function fitLock(w) {
   if (!w || !w.isConnected) return;
   // compare and archive keep the older behavior: the whole story scrolls, with its buttons pinned to the bottom
-  const old = !w.querySelector('.refs.sx'); if (old) { const fits = w.scrollHeight <= w.clientHeight + 1; w.style.overflowY = fits ? 'hidden' : 'auto';
-    if (!w._ot) { w._ot = 1; w.addEventListener('scroll', () => { const t = w.querySelector(':scope > .ptab'); if (t) t.style.translate = `0 ${w.scrollTop}px`; }, { passive: true }); } }
+  // a story that still does not fit its window scrolls whole too, instead of being cut off
+  // the open story keeps its full height: the box grows down to the window's edge if it has to, and only past that does the story scroll.
+  // Back to Wire and Share always sit under the story's bottom edge, never over it: when the story scrolls they scroll with it
+  { const wt = w.getBoundingClientRect().top, cap = Math.max(U * 20, innerHeight - wt - U), need = w.scrollHeight;
+    if (need > w.clientHeight + 1) w.style.maxHeight = Math.min(cap, need) + 'px'; }
+  const old = !w.querySelector('.refs.sx') || w.scrollHeight > w.clientHeight + 1; if (old) { const fits = w.scrollHeight <= w.clientHeight + 1; w.style.overflowY = fits ? 'hidden' : 'auto'; }
   else { w.style.overflowY = 'hidden'; w.scrollTop = 0; }
+  { const t = w.querySelector(':scope > .ptab'); if (t) { t.style.translate = '';
+      if (w.style.overflowY === 'auto') { const pc = w.querySelector('.pclone'); t.style.bottom = 'auto'; t.style.top = (pc ? pc.getBoundingClientRect().bottom - w.getBoundingClientRect().top + w.scrollTop : w.scrollHeight - t.offsetHeight) + 'px'; } else { t.style.top = ''; t.style.bottom = '0px'; } } }
   w.querySelectorAll('.scrbox').forEach(e => { if (!e._se) { e._se = 1; scrEdges(e); }
     const h = e.querySelector(':scope > .sxh'); if (h) { e.style.setProperty('--sth', h.offsetHeight + 'px'); e.style.setProperty('--sxbg', getComputedStyle(e.closest('.refs')).backgroundColor); } });
   if (!w._lk) { w._lk = 1;
@@ -5398,6 +5604,63 @@ function wqNoTags(html) {
     const qr = refs.querySelector('.qr'); if (qr) refs.insertBefore(tg, qr); else refs.appendChild(tg); });
   return t.innerHTML;
 }
+
+// Story number concept: what the number means, and the stories connected to it. For now the connections are matched by shared
+// topic words across the board; the newsroom will set real storyline connections later.
+const SN_STOP = new Set('the a an and or of to in on at for with from by is are be as its it this that will new san antonio bexar county city texas tx sa more than after over into about their his her they has have was were up out one two first year years day days week weeks not but can could may also through while who what when where how all nov dec jan'.split(' '));
+function snTok(t) { return [...new Set(String(t || '').toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').split(/\s+/).filter(w => w.length > 2 && !SN_STOP.has(w)).map(w => w.replace(/(ing|es|s)$/, '')))]; }
+function snRelated(card, n) {
+  const all = [...document.querySelectorAll('#track > .copy:not(.tail) .mason > *')].filter(e => e.dataset.sn);
+  const seen = new Set(), docs = [];
+  all.forEach(e => { if (seen.has(e.dataset.sn)) return; seen.add(e.dataset.sn); const h = cardTitle(e), p = e.querySelector('p'); docs.push({ e, sn: e.dataset.sn, h, tk: snTok(h + ' ' + h + ' ' + (p ? p.textContent : '')) }); });
+  const df = {}; docs.forEach(d => d.tk.forEach(w => df[w] = (df[w] || 0) + 1));
+  const me = docs.find(d => d.sn === card.dataset.sn); if (!me) return [];
+  const W = new Set(me.tk);
+  return docs.filter(d => d !== me).map(d => ({ d, sc: d.tk.reduce((a, w) => a + (W.has(w) ? Math.log(docs.length / df[w]) : 0), 0) })).filter(x => x.sc > 2.2).sort((a, b) => b.sc - a.sc).slice(0, n).map(x => x.d);
+}
+function snOpen(card, wrap, clone) {
+  if (wrap.querySelector('.snx')) return;
+  const mk = clone.__wqp; if (!mk) return;
+  const sn = card.dataset.sn || '', p = sn.slice(1).split('.'), mo = +p[0], no = +p[1], yr = +p[2];
+  const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const ord = k => k + (k % 100 >= 11 && k % 100 <= 13 ? 'th' : ['th','st','nd','rd'][k % 10] || 'th');
+  const done = !!card.__wqe, bn = done && card.dataset.no ? card.dataset.no : '';
+  const e = WQ_NOS[slugOf(cardTitle(card))], day = e && e.day ? new Date(e.day + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : '';
+  const inMonth = Object.values(WQ_NOS).filter(v => v && v.no && v.no.split('.')[0] === p[0] && v.no.split('.')[2] === p[2]).length;
+  // where the engraving sits now, and how big its lettering is
+  const W0 = wrap.getBoundingClientRect(), R = mk.getBoundingClientRect(), cs = getComputedStyle(mk), bs = getComputedStyle(mk.querySelector('b'));
+  const bw = parseFloat(cs.borderTopWidth) || 1, bp = clone.querySelector('p'), sf = Math.max(14, parseFloat(getComputedStyle(bp || clone).fontSize) || 16);
+  const CR = clone.getBoundingClientRect(), mg = Math.max(10, sf * .9), FW = Math.min(CR.width - mg * 2, sf * 30);
+  const x = document.createElement('div'); x.className = 'snx';
+  x.innerHTML = `<div class="snx-dim"></div><div class="snx-g ${done ? 'on' : 'off'}" role="button" aria-label="Story number ${esc(sn)}"><div class="snx-in">
+    <div class="snx-top">${bn ? `<b class="bn">${esc(bn)}</b>` : '<b class="bx">Scan the story on the board to give it a board number.</b>'}<b class="sn">${esc(sn)}</b></div>
+    <div class="snx-sec snx-cols"><div><i>MONTH</i><strong>${esc(p[0])}</strong><span>${MN[mo - 1] || ''}</span></div><div><i>STORY</i><strong>${esc(p[1])}</strong><span>${ord(no)} this month</span></div><div><i>YEAR</i><strong>${esc(p[2])}</strong><span>${2026 + yr}</span></div></div>
+    <div class="snx-sec snx-t"><p>Story ${no} of ${inMonth || no} San Antonio stories on the Wire in ${MN[mo - 1] || ''}${day ? ', first on the board ' + day : ''}.</p><p>The number never changes. Share it, or type it in the search to find this story again.</p>${bn ? `<p>You scanned it as board story ${esc(bn)}.</p>` : ''}</div>
+  </div></div>`;
+  const g = x.querySelector('.snx-g'), inn = x.querySelector('.snx-in');
+  g.style.borderWidth = bw + 'px'; g.style.fontSize = sf + 'px';
+  // the number zooms: from the engraving's own lettering to a readable size
+  const tb = [...x.querySelectorAll('.snx-top b:not(.bx)')], small = () => tb.forEach(b => { b.style.fontSize = bs.fontSize; b.style.padding = bs.padding; b.style.height = (R.height - bw * 2) + 'px'; }),
+    big = () => tb.forEach(b => { b.style.fontSize = (sf * 1.7) + 'px'; b.style.padding = '0 ' + (sf * .7) + 'px'; b.style.height = (sf * 3) + 'px'; });
+  { const bx = x.querySelector('.bx'); if (bx) bx.style.height = (sf * 3) + 'px'; }
+  x.querySelectorAll('.snx-sec').forEach(d => d.style.borderTopWidth = bw + 'px');
+  x.querySelectorAll('.snx-cols > div + div').forEach(d => d.style.borderLeftWidth = bw + 'px');
+  inn.style.width = (FW - bw * 2) + 'px';
+  // the right edge and top stay where the engraving is; it grows left and down
+  // it grows left and down from where the engraving is, and slides right only if the card runs out of room on the left
+  const L0 = R.left - W0.left, T0 = R.top - W0.top, cL = CR.left - W0.left + mg, cR = CR.right - W0.left - mg, L1 = Math.min(Math.max(cL, L0 + R.width - FW), cR - FW);
+  Object.assign(g.style, { left: L0 + 'px', top: T0 + 'px', width: R.width + 'px', height: R.height + 'px' });
+  wrap.appendChild(x); mk.style.visibility = 'hidden';
+  big(); const H1 = inn.offsetHeight + bw * 2; small(); inn.offsetHeight;
+  const T1 = Math.max(0, Math.min(T0, (CR.bottom - W0.top) - H1 - mg));
+  requestAnimationFrame(() => { x.classList.add('on'); big(); Object.assign(g.style, { left: L1 + 'px', top: T1 + 'px', width: FW + 'px', height: H1 + 'px' }); });
+  const close = ev => { if (ev) { ev.preventDefault(); ev.stopPropagation(); } if (x.__c) return; x.__c = 1; x.classList.remove('on');
+    small(); Object.assign(g.style, { left: L0 + 'px', top: T0 + 'px', width: R.width + 'px', height: R.height + 'px' });
+    setTimeout(() => { mk.style.visibility = ''; x.remove(); }, 400); };
+  x.addEventListener('click', close);
+  x.addEventListener('pointerdown', ev => ev.stopPropagation()); x.addEventListener('wheel', ev => ev.stopPropagation(), { passive: true });
+}
+
 function slugOf(t) { return String(t || '').toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70).replace(/-+$/, ''); }
 function cardTitle(card) {
   if (!card) return '';
@@ -5564,9 +5827,26 @@ function wqSeam() {
   } finally { if (probe) probe.remove(); }
   document.documentElement.style.setProperty('--wlov', (-WQ_SEAM.ov) + 'px'); wsPlace();
 }
+// the bar's width is measured once, but the roll-off's pull is worked out again whenever the board is re-indexed (new stories, a resize,
+// fonts arriving). Every second and a half, check the bar still matches the paper's edge at its corner; if it drifted, measure again,
+// so the search box, its black edge lines and the rolling story always share one edge
+setInterval(() => { try {
+  if (!WQ_SEAM || TVMODE || POP || typeof rollSX !== 'function' || !RC.length || !RR) return;
+  const rl = document.getElementById('roll3d'); if (!rl) return;
+  const tl = track.getBoundingClientRect().left; let cl0 = 1e9; RC.forEach(c => { if (!c.el.classList.contains('wsearch') && c.w > 40) cl0 = Math.min(cl0, c.l + tl); }); if (cl0 >= 1e9) return;
+  const rb = rl.getBoundingClientRect(), W = rb.left + rl.clientWidth / 2, want = Math.round((W - (W - cl0) * rollSX(WQ_SEAM.a) - rb.left) * DPR) / DPR;
+  if (Math.abs(want - WQ_SEAM.wsi) > .6) { WQ_SEAM = null; document.documentElement.style.removeProperty('--wlov'); wsPlace(); if (typeof WQ_GC !== 'undefined') WQ_GC.t = -1e9; }
+} catch (e) {} }, 1500);
 // only a real change of width re-measures the scanner. A phone browser's toolbar sliding in or out changes only the height,
 // and used to drop the bar's measurement on every slide, which made the search bar snap
 { let qw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - qw) < 2) return; qw = innerWidth; WQ_SEAM = null; document.documentElement.style.removeProperty('--wlov'); wqTell('Recalibrating scanner', 1200); }); }
+// The scanner runs every frame. Asking the page where the bar, the roll-off band and the board are, or whether a story is showing,
+// forces the browser to lay the whole board out again mid-frame. They barely change, so they are measured twice a second
+// (and right after a resize) and reused in between.
+const WQ_GC = { t: -1e9, rl: null };
+function wqGeo(rl, box) { const n = performance.now(); if (n - WQ_GC.t > 500 || WQ_GC.rl !== rl || WQ_GC.bx !== box) { WQ_GC.t = n; WQ_GC.rl = rl; WQ_GC.bx = box; WQ_GC.rb = rl.getBoundingClientRect(); WQ_GC.br = box.getBoundingClientRect(); WQ_GC.tr = track.getBoundingClientRect(); } return WQ_GC; }
+function wqVis(el) { if (el.__opT !== WQ_GC.t) { el.__opT = WQ_GC.t; el.__op = !!el.offsetParent; } return el.__op; }
+addEventListener('resize', () => { WQ_GC.t = -1e9; });
 function wsBite(y) {
   if (TVMODE || !WSH) return;
   const box = WSH.querySelector('.wsearch'); if (!box) return;
@@ -5574,42 +5854,42 @@ function wsBite(y) {
   if (WSOPEN || typeof RC === 'undefined' || !RR || !RC.length) return;
   wqSeam();
   const top = y - RR * RPHI + U * 1.6 + wqOv(), pOf = c => (top - c.t) / Math.max(1, c.b - c.t), feed = wqFeed(), now = performance.now();
-  const going = feed.filter(c => c.el.offsetParent).map(c => ({ c, p: pOf(c) })).filter(o => o.p > 0 && o.p < 1.25);
+  const going = feed.filter(c => wqVis(c.el)).map(c => ({ c, p: pOf(c) })).filter(o => o.p > 0 && o.p < 1.25);
   if (WQ_LY !== null && Math.abs(y - WQ_LY) > .01) WQ_MV = { dir: y > WQ_LY ? 1 : -1, t: now }; WQ_LY = y;
   // a story reaching the scanner on its way in: the bar's bottom edge flashes red for a moment
   going.forEach(o => { const el = o.c.el; if (o.p > 0 && o.p < .6 && !el.__wqin) { el.__wqin = 1; if (WQ_MV && WQ_MV.dir > 0) { WQ_DET = now; WQ_DETR = WQ_V === 'D' && WQ_GUT ? (o.c.side ? [WQ_GUT.r, 0] : [0, null]) : null; } } });
-  const rl = document.getElementById('roll3d'), rb = rl.getBoundingClientRect(), br = box.getBoundingClientRect(), tr = track.getBoundingClientRect();
+  const rl = document.getElementById('roll3d'), G0 = wqGeo(rl, box), rb = G0.rb, br = G0.br, tr = G0.tr;
   const sx = WQ_SEAM ? WQ_SEAM.sx : 1, RW2 = rb.width / 2, H = br.height, BW = br.width;
   // a point on the bar: the whole board is pulled in toward the screen's center; in D each column is pulled toward its own center,
   // so both of its sides bend into its own scanner (see rollColX)
   const X = (x, c) => { const cc = c && rollColOn(c); if (cc && RCX) { const cx = tr.left + c.l + c.w / 2 - br.left, s2 = 1 - RCX.D / (c.w / 2); return cx + (tr.left + x - br.left - cx) * s2; } return rb.left + RW2 + (tr.left - rb.left + x - RW2) * sx - br.left; };
   if (!WQ_SVG || !WQ_Q.contains(WQ_SVG)) { WQ_SVG = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); WQ_SVG.setAttribute('class', 'wq-svg'); WQ_Q.appendChild(WQ_SVG); }
   // two columns: where they sit on the bar, and the gap between them
-  WQ_TWO = !!WQ_V && innerWidth >= 900 && feed.some(c => c.el.offsetParent && c.w < BW * .7); WQ_GUT = null;
-  if (WQ_TWO) { let lr = 0, rl = BW; feed.forEach(c => { if (!c.el.offsetParent) return; const a = X(c.l, c), b = X(c.l + c.w, c); if (c.w >= BW * .7) { c.side = 0; return; } c.side = (a + b) / 2 > BW / 2 ? 1 : 0; if (c.side) rl = Math.min(rl, a); else lr = Math.max(lr, b); }); if (rl > lr) WQ_GUT = { l: lr, r: rl, m: (lr + rl) / 2 }; }
+  WQ_TWO = !!WQ_V && innerWidth >= 900 && feed.some(c => wqVis(c.el) && c.w < BW * .7); WQ_GUT = null;
+  if (WQ_TWO) { let lr = 0, rl = BW; feed.forEach(c => { if (!wqVis(c.el)) return; const a = X(c.l, c), b = X(c.l + c.w, c); if (c.w >= BW * .7) { c.side = 0; return; } c.side = (a + b) / 2 > BW / 2 ? 1 : 0; if (c.side) rl = Math.min(rl, a); else lr = Math.max(lr, b); }); if (rl > lr) WQ_GUT = { l: lr, r: rl, m: (lr + rl) / 2 }; }
   if (WQ_V === 'D') { if (!WQ_GUTEL || !WQ_Q.contains(WQ_GUTEL)) { WQ_GUTEL = document.createElement('i'); WQ_GUTEL.className = 'wq-gut'; WQ_Q.prepend(WQ_GUTEL); }
     if (WQ_GUT) { WQ_GUTEL.style.display = ''; WQ_GUTEL.style.left = WQ_GUT.l + 'px'; WQ_GUTEL.style.width = (WQ_GUT.r - WQ_GUT.l) + 'px'; } else WQ_GUTEL.style.display = 'none'; }
   // which scanner has a story under it, and how strongly the arrival light shows (rises as a story enters, holds, then eases off)
   { const U2 = [0, 0], S2 = [0, 0], band = rb.height + 2;
-    feed.forEach(c => { if (!c.el.offsetParent) return; const sd = WQ_V === 'D' && WQ_GUT && c.side ? 1 : 0, h = Math.max(1, c.b - c.t), p = pOf(c);
+    feed.forEach(c => { if (!wqVis(c.el)) return; const sd = WQ_V === 'D' && WQ_GUT && c.side ? 1 : 0, h = Math.max(1, c.b - c.t), p = pOf(c);
       if (p > -band / h && p < 1.02) U2[sd] = 1;
       const a = p * h;   // how many pixels of the story are in
       if (a > 0 && p < 1) { const k = a < U * 1.5 ? a / (U * 1.5) : a < U * 7 ? 1 : Math.max(0, 1 - (a - U * 7) / (U * 9)); S2[sd] = Math.max(S2[sd], k); } });
     WQ_DS = S2;
     // the shadow follows the story being read: it comes in slowly over the first part of the story and is gone just before the story ends
-    const LI = [0, 0]; feed.forEach(c => { if (!c.el.offsetParent) return; const sd = WQ_V === 'D' && WQ_GUT && c.side ? 1 : 0, p = pOf(c); if (p <= 0 || p >= 1) return;
+    const LI = [0, 0]; feed.forEach(c => { if (!wqVis(c.el)) return; const sd = WQ_V === 'D' && WQ_GUT && c.side ? 1 : 0, p = pOf(c); if (p <= 0 || p >= 1) return;
       const k = Math.min(1, p / .35) * Math.min(1, Math.max(0, (.96 - p) / .14)); LI[sd] = Math.max(LI[sd], k * k * (3 - 2 * k)); });
     WQ_UND = LI;
     // the finishing glow: it starts as the story's tag and sources reach the scan line, and builds to full by the last tenth
-    const CG = [null, null]; feed.forEach(c => { if (!c.el.offsetParent) return; const el = c.el, sd = WQ_V === 'D' && WQ_GUT && c.side ? 1 : 0, p = pOf(c); if (p <= 0 || p >= .995 || el.__edgeLock) return;   // done: the finish takes over
+    const CG = [null, null]; feed.forEach(c => { if (!wqVis(c.el)) return; const el = c.el, sd = WQ_V === 'D' && WQ_GUT && c.side ? 1 : 0, p = pOf(c); if (p <= 0 || p >= .995 || el.__edgeLock) return;   // done: the finish takes over
       if (el.__rft === undefined) { const r = el.querySelector('.refs'), a = el.getBoundingClientRect(); el.__rft = r ? (r.getBoundingClientRect().top - a.top) / Math.max(1, a.height) : .7; if (!(el.__rft > 0 && el.__rft < 1)) el.__rft = .7; }
-      const q = (p - el.__rft) / Math.max(.05, 1 - el.__rft); if (q <= 0) return; if (!CG[sd] || q > CG[sd].q) CG[sd] = { q: Math.min(1, q), col: wqTag(el).col }; });
+      const q = (p - el.__rft) / Math.max(.05, 1 - el.__rft); if (q <= 0) return; if (!CG[sd] || q > CG[sd].q) CG[sd] = { q: Math.min(1, q), col: (el.__tagc || (el.__tagc = wqTag(el).col)) }; });
     WQ_CG = CG; }
   const mk = (g, k) => { const pa = document.createElementNS('http://www.w3.org/2000/svg', 'path'); pa.setAttribute('class', k.length > 1 ? 'lnb' : 'ln'); pa.setAttribute('fill', 'none'); pa.setAttribute('stroke', g.sc); pa.setAttribute('stroke-width', g.w); WQ_SVG.appendChild(pa); g[k] = pa; };
   going.forEach(o => {
     const el = o.c.el; let g = el.__wq;
     if (!g || !WQ_SVG.contains(g.l)) { const cs = getComputedStyle(el); let sc = cs.borderLeftColor; if (!wqRgb(sc)) sc = '#0D0F12'; if (document.documentElement.classList.contains('dark')) sc = '#D4D4D4';   // inverted colors: the trace is white so it reads on the dark bar
-      g = el.__wq = { sc, col: wqTag(el).col, w: Math.max(1.5, parseFloat(cs.borderLeftWidth) || 2), fin: 0 }; ['l', 'r', 'bl', 'br'].forEach(k => mk(g, k)); }
+      g = el.__wq = { sc, col: (el.__tagc || (el.__tagc = wqTag(el).col)), w: Math.max(1.5, parseFloat(cs.borderLeftWidth) || 2), fin: 0 }; ['l', 'r', 'bl', 'br'].forEach(k => mk(g, k)); }
     // the side strokes climb the bar and meet at the top middle exactly when the last of the card is in
     const o2 = g.w / 2, l = Math.max(o2, X(o.c.l, o.c) + o2), r = Math.min(BW - o2, X(o.c.l + o.c.w, o.c) - o2), m = (l + r) / 2, S = (H - o2) + (m - l);
     Object.assign(g, { l0: l, r0: r, m, H });
