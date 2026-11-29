@@ -5,39 +5,39 @@
  "phone_url": "https://wire.revision.news/m/",
  "source_log": [
   {
-   "name": "KSAT local",
+   "name": "KSAT",
    "domain": "ksat.com",
    "kind": "News",
-   "status": "Failed",
-   "note": "Nov 29 afternoon update: local index fetch permission not answered in this unattended run; searches returned only topic pages with no dated articles"
+   "status": "Used",
+   "note": "Nov 29 afternoon rerun: East Side crash, Austin and 10th hit and run, missing woman case and weather articles opened from search links"
   },
   {
-   "name": "FOX 29 local",
+   "name": "FOX 29 San Antonio",
    "domain": "foxsanantonio.com",
    "kind": "News",
-   "status": "Failed",
-   "note": "Nov 29: local index fetch permission not answered"
+   "status": "Used",
+   "note": "Austin and 10th hit and run article opened from a search link"
   },
   {
-   "name": "News 4 San Antonio local",
-   "domain": "news4sanantonio.com",
-   "kind": "News",
-   "status": "Failed",
-   "note": "Nov 29: local index fetch permission not answered"
-  },
-  {
-   "name": "National Weather Service",
-   "domain": "weather.gov",
+   "name": "UTSA Athletics",
+   "domain": "goutsa.com",
    "kind": "Official",
-   "status": "Failed",
-   "note": "Nov 29: point forecast fetch permission not answered; Nov 27 forecast kept"
+   "status": "Used",
+   "note": "UTSA 28, Tulsa 22 recap and title game details"
   },
   {
-   "name": "Web search",
-   "domain": "",
-   "kind": "Search",
-   "status": "Checked",
-   "note": "5 searches (breaking, local news, weather, UTSA Tulsa result, Bexar County): no dated, openable new story found"
+   "name": "CBS Sports, SI, Heartland College Sports",
+   "domain": "cbssports.com",
+   "kind": "News",
+   "status": "Used",
+   "note": "Baylor hires Jeff Traylor"
+  },
+  {
+   "name": "San Antonio Express-News via Yahoo Sports",
+   "domain": "sports.yahoo.com",
+   "kind": "News",
+   "status": "Used",
+   "note": "UTSA vs Tulsa game blog"
   },
   {
    "name": "KSAT local",
@@ -101,13 +101,6 @@
    "kind": "News",
    "status": "Failed",
    "note": "Spurs story page returned an empty body"
-  },
-  {
-   "name": "Web search",
-   "domain": "",
-   "kind": "News",
-   "status": "Checked",
-   "note": "14 searches; many returned older years, dated KSAT, FOX 29 and News 4 links used"
   }
  ],
  "compare": [
@@ -247,9 +240,66 @@
    ]
   }
  ],
- "generated_at": "2026-11-29T16:30:00-06:00",
+ "generated_at": "2026-11-29T16:25:00-06:00",
  "breaking": [],
  "top": [
+  {
+   "headline": "Baylor hires UTSA coach Jeff Traylor days before UTSA hosts the American title game",
+   "summary": "Baylor announced Sunday that it has hired Jeff Traylor, who has coached UTSA since the 2020 season and led the Roadrunners to two Conference USA titles. The news comes two days after UTSA beat Tulsa 28 to 22 at the Alamodome to finish 10 and 2, 7 and 1 in the American, and win the right to host the league championship. That game is Saturday, Dec 5, at 7 p.m. at the Alamodome on ABC, against an opponent not yet set. Neither school has said whether Traylor will coach UTSA in it.",
+   "more": "Owen McCown threw for 353 yards and AJ Wilson caught touchdowns of 64 and 79 yards against Tulsa. Title game tickets are on Ticketmaster, and currently enrolled UTSA students get in free.",
+   "when": "Sun Nov 29",
+   "pillar": "SC",
+   "kind": "Announcement",
+   "status": "Verified",
+   "first_seen": "2026-11-29T16:25:00-06:00",
+   "refs": [
+    {
+     "n": "Heartland College Sports",
+     "t": "Baylor Officially Hires Jeff Traylor as Head Football Coach",
+     "d": "Nov 29, 2026",
+     "k": "News",
+     "u": "heartlandcollegesports.com",
+     "url": "https://www.heartlandcollegesports.com/2026/11/29/baylor-hires-jeff-traylor-head-football-coach-2026/",
+     "f": "Reports Baylor's athletic director announced the hire Sunday."
+    },
+    {
+     "n": "CBS Sports",
+     "t": "Baylor set to hire UTSA coach Jeff Traylor after leading Roadrunners to new heights",
+     "d": "Nov 27, 2026",
+     "k": "News",
+     "u": "cbssports.com",
+     "url": "https://www.cbssports.com/college-football/news/baylor-hires-jeff-traylor-utsa-coaching-carousel/",
+     "f": "First reported the hire Friday night and says it is unclear whether Traylor coaches the title game."
+    },
+    {
+     "n": "UTSA Athletics",
+     "t": "Roadrunners secure right to host American Championship Game with 28-22 victory over Tulsa",
+     "d": "Nov 27, 2026",
+     "k": "Official",
+     "u": "goutsa.com",
+     "url": "https://goutsa.com/news/2026/11/27/roadrunners-secure-right-to-host-american-championship-game-with-28-22-victory-over-tulsa",
+     "f": "Has the full box score highlights and the title game kickoff time, TV and ticket details."
+    },
+    {
+     "n": "San Antonio Express-News",
+     "t": "UTSA takes down Tulsa to secure home-field advantage in American championship game",
+     "d": "Nov 27, 2026",
+     "k": "News",
+     "u": "sports.yahoo.com",
+     "url": "https://sports.yahoo.com/college-football/articles/utsa-takes-down-tulsa-secure-174437960.html",
+     "f": "Game day live blog notes UTSA led 25 to 7 at halftime and is 29 and 1 at the Alamodome under Traylor."
+    },
+    {
+     "n": "Baylor Bears On SI",
+     "t": "Five Things to Know About Baylor's New Football Coach Jeff Traylor",
+     "d": "Nov 28, 2026",
+     "k": "News",
+     "u": "sports.yahoo.com",
+     "url": "https://sports.yahoo.com/college-football/articles/five-things-know-baylors-football-222415401.html",
+     "f": "Recaps his UTSA run, including two Conference USA titles and three straight bowl wins."
+    }
+   ]
+  },
   {
    "headline": "Failed school tax votes mean 200,000 corrected tax bills",
    "summary": "Tax measures failed in Northside, San Antonio ISD, East Central and South San Antonio ISD, so October bills that assumed they would pass must be redone. About 200,000 Bexar County owners get corrected bills, posted online before Nov 30 and mailed around Dec 1. About 10,000 who already paid get refunds, averaging about $35 countywide. Bills are still due at the end of January.",
@@ -1383,24 +1433,92 @@
    "headline": "Lawmaker urges districts to hold off on closing schools"
   }
  ],
- "safety": [],
- "weather": [
+ "safety": [
   {
-   "headline": "Sunny 67 on Black Friday and 72 Saturday before a windy, cooler Sunday",
-   "summary": "The National Weather Service forecasts a mostly sunny Friday with a high near 67 and a clear night around 44. Saturday is sunny and near 72. A north wind arrives Sunday at 15 to 20 mph with gusts up to 35 mph, holding the high near 65, and no weather alerts are posted.",
-   "when": "Fri Nov 27 to Sun Nov 29",
+   "headline": "Woman and two girls killed in East Side crash police blame on an intoxicated driver",
+   "summary": "Three people in one vehicle, a woman and girls ages 8 and 10 believed to be family, died in a four vehicle crash on Foster Road around 7 p.m. Saturday, police say. A man and a 2 year old boy are in critical condition, and two other adults are stable. Police say a 37 year old pickup driver caused the crash and was arrested for intoxicated manslaughter.",
+   "when": "Sat Nov 28",
+   "pillar": "C",
+   "kind": "Update",
+   "status": "Reported",
+   "first_seen": "2026-11-29T16:25:00-06:00",
+   "refs": [
+    {
+     "n": "KSAT",
+     "t": "3 killed, 4 injured after intoxicated driver allegedly caused multivehicle crash on East Side, San Antonio police say",
+     "d": "Nov 29, 2026",
+     "k": "News",
+     "u": "ksat.com",
+     "url": "https://www.ksat.com/news/local/2026/11/29/sapd-3-dead-4-injured-in-multivehicle-crash-on-east-side/"
+    }
+   ]
+  },
+  {
+   "headline": "Driver sought after a woman crossing Austin and 10th streets is killed in a hit and run",
+   "summary": "An SUV struck a 25 year old woman crossing the street at Austin and 10th streets around 2:18 a.m. Sunday, and the driver left without stopping, police say. She died at a hospital. No arrest had been made Sunday.",
+   "when": "Sun Nov 29",
    "pillar": "C",
    "kind": "Update",
    "status": "Verified",
-   "first_seen": "2026-11-27T07:00:00-06:00",
+   "first_seen": "2026-11-29T16:25:00-06:00",
    "refs": [
     {
-     "n": "National Weather Service",
-     "t": "San Antonio TX point forecast",
-     "d": "Nov 27, 2026",
-     "k": "Official",
-     "u": "weather.gov",
-     "url": "https://forecast.weather.gov/MapClick.php?lat=29.46&lon=-98.5"
+     "n": "KSAT",
+     "t": "Police searching for driver after woman killed in hit-and-run crash downtown",
+     "d": "Nov 29, 2026",
+     "k": "News",
+     "u": "ksat.com",
+     "url": "https://www.ksat.com/news/local/2026/11/29/police-searching-for-driver-after-woman-killed-in-hit-and-run-crash-downtown/",
+     "f": "Gives the victim's age, 25."
+    },
+    {
+     "n": "FOX 29 San Antonio",
+     "t": "Woman killed in SUV hit-and-run on city's East Side, suspected driver still at large",
+     "d": "Nov 29, 2026",
+     "k": "News",
+     "u": "foxsanantonio.com",
+     "url": "https://foxsanantonio.com/news/local/woman-killed-in-suv-hit-and-run-on-citys-east-side-suspected-driver-still-at-large-hit-and-run-east-side-austin-street-10th-street-pedestrian-intersection-driver-san-antonio",
+     "f": "Says police closed the intersection while crews worked."
+    }
+   ]
+  },
+  {
+   "headline": "Husband charged with tampering as deputies search for missing east Bexar County woman",
+   "summary": "Sheriff Javier Salazar says Alexander Gamboa Boffil, 51, faces a tampering with evidence charge, with bond set at $200,000, in the disappearance of his wife, Yadira Labrada Rodriguez, 38, last seen Nov 24. A DPS trooper stopped him in her vehicle near Devine on Friday, and a search of their Shelbyville Court home found blood, hair, cleaning products and cutting tools. Salazar said he strongly suspects a homicide, but the case remains a missing person investigation, with tips going to 210-335-6000.",
+   "when": "Fri Nov 27",
+   "pillar": "C",
+   "kind": "Update",
+   "status": "Reported",
+   "first_seen": "2026-11-29T16:25:00-06:00",
+   "refs": [
+    {
+     "n": "KSAT",
+     "t": "BCSO: Man arrested in connection with missing persons case in east Bexar County",
+     "d": "Nov 28, 2026",
+     "k": "News",
+     "u": "ksat.com",
+     "url": "https://ksat.com/news/local/2026/11/28/bcso-man-arrested-in-connection-with-missing-persons-case-in-east-bexar-county"
+    }
+   ]
+  }
+ ],
+ "weather": [
+  {
+   "headline": "Wind eases Sunday afternoon before the coldest morning of the week Monday",
+   "summary": "A wind advisory ran until 2 p.m. Sunday after gusts up to 50 mph, with highs in the low to mid 60s, KSAT's forecast says. Monday morning brings lows in the 30s, with the Hill Country near freezing. Highs climb back into the 70s Tuesday, and the week stays mostly dry until a 30% shower chance Thursday.",
+   "when": "Sun Nov 29 to Thu Dec 3",
+   "pillar": "C",
+   "kind": "Warning",
+   "status": "Reported",
+   "first_seen": "2026-11-29T16:25:00-06:00",
+   "refs": [
+    {
+     "n": "KSAT",
+     "t": "Windy conditions last for most of your Sunday",
+     "d": "Nov 29, 2026",
+     "k": "News",
+     "u": "ksat.com",
+     "url": "https://www.ksat.com/weather/2026/11/29/windy-conditions-last-for-most-of-your-sunday/"
     }
    ]
   }
@@ -1562,6 +1680,27 @@
    "status": "Upcoming",
    "kind": "Event",
    "headline": "Downtown West Chili Classic"
+  },
+  {
+   "headline": "UTSA hosts the American Football Championship at the Alamodome",
+   "summary": "UTSA, 10 and 2, hosts the American championship game at the Alamodome, with kickoff at 7 p.m. on ABC and the opponent still to be decided. Tickets are on Ticketmaster, and currently enrolled UTSA students get in free.",
+   "when": "Sat Dec 5, 7 PM",
+   "pillar": "S",
+   "kind": "Event",
+   "status": "Upcoming",
+   "first_seen": "2026-11-29T16:25:00-06:00",
+   "refs": [
+    {
+     "n": "UTSA Athletics",
+     "t": "Roadrunners secure right to host American Championship Game with 28-22 victory over Tulsa",
+     "d": "Nov 27, 2026",
+     "k": "Official",
+     "u": "goutsa.com",
+     "url": "https://goutsa.com/news/2026/11/27/roadrunners-secure-right-to-host-american-championship-game-with-28-22-victory-over-tulsa",
+     "f": "Has the full box score highlights and the title game kickoff time, TV and ticket details."
+    }
+   ],
+   "doc": "https://goutsa.com/news/2026/11/27/roadrunners-secure-right-to-host-american-championship-game-with-28-22-victory-over-tulsa"
   },
   {
    "summary": "Most route closures run roughly 6:45 a.m. to 2 p.m. and reopen on a rolling basis.",
@@ -1915,9 +2054,34 @@
  "unions": [],
  "neighborhoods": [],
  "archive": {
-  "total": 61,
+  "total": 62,
   "since": "Nov 23",
   "items": [
+   {
+    "id": "A0136",
+    "sec": "Weather",
+    "h": "Sunny 67 on Black Friday and 72 Saturday before a windy, cooler Sunday",
+    "p": "C",
+    "d": "Nov 27",
+    "left": "Nov 29",
+    "kind": "Update",
+    "status": "Verified",
+    "when": "Fri Nov 27 to Sun Nov 29",
+    "summary": "The National Weather Service forecasts a mostly sunny Friday with a high near 67 and a clear night around 44. Saturday is sunny and near 72. A north wind arrives Sunday at 15 to 20 mph with gusts up to 35 mph, holding the high near 65, and no weather alerts are posted.",
+    "refs": [
+     {
+      "n": "National Weather Service",
+      "t": "San Antonio TX point forecast",
+      "d": "Nov 27, 2026",
+      "k": "Official",
+      "u": "weather.gov",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=29.46&lon=-98.5"
+     }
+    ],
+    "t": "San Antonio TX point forecast",
+    "s": "National Weather Service",
+    "u": "https://forecast.weather.gov/MapClick.php?lat=29.46&lon=-98.5"
+   },
    {
     "id": "A0135",
     "sec": "Breaking",
